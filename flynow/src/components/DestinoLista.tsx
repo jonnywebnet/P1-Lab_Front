@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { buscarResumoWikipedia, type WikipediaSummary } from '../services/api'
 
 export interface PontoTuristico {
   title: string
@@ -19,20 +20,6 @@ export interface Destino {
 
 interface DestinoListaProps {
   destinos: Destino[]
-}
-
-interface WikipediaSummary {
-  pageid: number
-  title: string
-  extract?: string
-  content_urls?: {
-    desktop?: {
-      page?: string
-    }
-  }
-  thumbnail?: {
-    source?: string
-  }
 }
 
 interface DestinoConfig {
@@ -60,6 +47,7 @@ function DestinoLista({ destinos: destinosIniciais }: DestinoListaProps) {
   const [destinos, setDestinos] = useState<Destino[]>(destinosIniciais)
   const [carregando, setCarregando] = useState(true)
   const [erro, setErro] = useState('')
+  const [tentativa, setTentativa] = useState(0)
 
   useEffect(() => {
     const controller = new AbortController()
@@ -71,44 +59,24 @@ function DestinoLista({ destinos: destinosIniciais }: DestinoListaProps) {
 
         const respostas = await Promise.all(
           destinosEmDestaque.map(async ({ cidade, monumento }) => {
-            const [cidadeResponse, monumentoResponse] = await Promise.all([
-              fetch(`https://pt.wikipedia.org/api/rest_v1/page/summary/${cidade}`, {
-                signal: controller.signal,
-              }),
-              fetch(`https://pt.wikipedia.org/api/rest_v1/page/summary/${monumento}`, {
-                signal: controller.signal,
-              }),
+            const [cidadeResumo, monumentoResumo] = await Promise.all([
+              buscarResumoWikipedia(cidade, controller.signal),
+              buscarResumoWikipedia(monumento, controller.signal),
             ])
 
-            return { cidadeResponse, monumentoResponse }
+            return { cidade: cidadeResumo, monumento: monumentoResumo }
           }),
         )
 
-        if (
-          respostas.some(
-            ({ cidadeResponse, monumentoResponse }) =>
-              !cidadeResponse.ok || !monumentoResponse.ok,
-          )
-        ) {
-          throw new Error('Uma das fontes não respondeu corretamente.')
-        }
-
-        const destinosComPontos = await Promise.all(
-          respostas.map(async ({ cidadeResponse, monumentoResponse }) => {
-            const cidade = (await cidadeResponse.json()) as WikipediaSummary
-            const monumento = (await monumentoResponse.json()) as WikipediaSummary
-
-            return {
-              id: cidade.pageid,
-              title: cidade.title,
-              extract: cidade.extract ?? 'Descubra este destino durante a sua próxima viagem.',
-              imagem: cidade.thumbnail?.source ?? null,
-              url: cidade.content_urls?.desktop?.page ?? '#',
-              monumento: resumoParaPonto(monumento),
-              liked: false,
-            }
-          }),
-        )
+        const destinosComPontos: Destino[] = respostas.map(({ cidade, monumento }) => ({
+          id: cidade.pageid,
+          title: cidade.title,
+          extract: cidade.extract ?? 'Descubra este destino durante a sua próxima viagem.',
+          imagem: cidade.thumbnail?.source ?? null,
+          url: cidade.content_urls?.desktop?.page ?? '#',
+          monumento: resumoParaPonto(monumento),
+          liked: false,
+        }))
 
         setDestinos(destinosComPontos)
       } catch (error) {
@@ -127,7 +95,7 @@ function DestinoLista({ destinos: destinosIniciais }: DestinoListaProps) {
     carregarDestinos()
 
     return () => controller.abort()
-  }, [])
+  }, [tentativa])
 
   if (carregando) {
     return (
@@ -142,8 +110,19 @@ function DestinoLista({ destinos: destinosIniciais }: DestinoListaProps) {
     return (
       <div className="state-message state-error" role="alert">
         <span>{erro}</span>
+        <button
+          className="retry-button"
+          type="button"
+          onClick={() => setTentativa((valor) => valor + 1)}
+        >
+          Tentar novamente
+        </button>
       </div>
     )
+  }
+
+  if (destinos.length === 0) {
+    return <div className="state-message">Nenhum destino encontrado.</div>
   }
 
   function alternarFavorito(id: number) {
@@ -160,7 +139,11 @@ function DestinoLista({ destinos: destinosIniciais }: DestinoListaProps) {
         <li className="destination-card" key={destino.id}>
           <div className="destination-image-wrapper">
             {destino.imagem ? (
-              <img src={destino.imagem} alt={`Paisagem de ${destino.title}`} />
+              <img
+                src={destino.imagem}
+                alt={`Paisagem de ${destino.title}`}
+                loading="lazy"
+              />
             ) : (
               <div className="destination-image-fallback" aria-hidden="true">✦</div>
             )}

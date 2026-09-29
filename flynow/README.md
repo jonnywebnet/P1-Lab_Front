@@ -25,9 +25,9 @@ npm run lint
 
 - Componentes separados: `Header`, `DestinoForm` e `DestinoLista`.
 - Formulário controlado por `useState`, sem backend ou envio de dados.
-- Consulta `GET` à API pública da Wikipedia com `fetch` dentro de `useEffect`.
+- Consulta `GET` à API pública da Wikipedia em `src/services/api.ts`, com validação explícita de `res.ok` e status HTTP.
 - Renderização dos destinos com `.map()` e `key` baseada no identificador da API.
-- Estados visuais de carregamento e erro.
+- Estados visuais de carregamento, lista vazia, erro e retry.
 - Layout responsivo em CSS puro.
 
 ## API utilizada
