@@ -14,7 +14,9 @@ import {
 import { buscarResumoWikipedia } from "./services/api";
 import "@fontsource-variable/plus-jakarta-sans";
 
-const cities = [
+import Regional, { Stops } from "./Regional";
+import { places } from "./places";
+const other = [
   [
     "rio",
     "Rio de Janeiro",
@@ -58,6 +60,10 @@ const cities = [
     "Desça até a Ribeira e atravesse o Douro pela Ponte Luís I.",
   ],
 ].map(([id, name, country, spot, tip]) => ({ id, name, country, spot, tip }));
+const cities = [...places, ...other.map((c) => ({ ...c, stops: undefined }))];
+function photo(id: string) {
+  return "/" + id + (/^\d+$/.test(id) ? ".webp" : ".jpg");
+}
 type City = (typeof cities)[number];
 type Trip = { name: string; date: string; note: string };
 type Data = { favorites: string[]; trips: Trip[] };
@@ -125,6 +131,7 @@ function Info({ title }: { title: string }) {
   );
 }
 function App() {
+  const [local, region] = useState(true);
   const [data, set] = useState(read);
   const [warning, warn] = useState(false);
   const [query, search] = useState("");
@@ -152,13 +159,18 @@ function App() {
   }
   function filter(value: boolean) {
     favorites(value);
+    region(true);
     search("");
     list.current?.scrollIntoView({ behavior: "smooth" });
   }
   const visible = cities.filter(
     (c) =>
-      (!only || data.favorites.includes(c.id)) &&
-      clean([c.name, c.country, c.spot].join(" ")).includes(clean(query)),
+      (only
+        ? data.favorites.includes(c.id)
+        : query.trim() || local === !!c.stops) &&
+      clean(
+        [c.name, c.country, c.spot, ...(c.stops ? c.stops : [])].join(" "),
+      ).includes(clean(query)),
   );
   return (
     <>
@@ -169,6 +181,7 @@ function App() {
             href="#inicio"
             onClick={() => {
               favorites(false);
+              region(true);
               search("");
             }}
           >
@@ -197,11 +210,11 @@ function App() {
         <div className="hero">
           <div className="wrap">
             <h1>
-              Próxima parada,
+              Explore a
               <br />
-              <em>o mundo.</em>
+              <em>Região dos Lagos.</em>
             </h1>
-            <p>Descubra destinos e planeje sua próxima viagem.</p>
+            <p>Seis cidades, dezoito paradas e um roteiro do seu jeito.</p>
             <form
               className="search"
               onSubmit={(e) => {
@@ -213,11 +226,12 @@ function App() {
               <input
                 type="search"
                 aria-label="Buscar destinos"
-                placeholder="Para onde você quer ir?"
+                placeholder="Busque cidade ou atração"
                 value={query}
                 onChange={(e) => {
                   search(e.target.value);
                   favorites(false);
+                  region(true);
                 }}
               />
               <button aria-label="Buscar" className="blue">
@@ -233,12 +247,31 @@ function App() {
               ? "Meus favoritos"
               : query
                 ? "Resultados da busca"
-                : "Destinos em destaque"}
+                : local
+                  ? "Escolha sua cidade"
+                  : "Outros destinos"}
           </h2>
           {warning && (
             <p role="alert">
               Armazenamento indisponível. As alterações valem só nesta sessão.
             </p>
+          )}
+          {!only && !query && (
+            <div className="tabs">
+              <button
+                className={local ? "blue" : ""}
+                onClick={() => region(true)}
+              >
+                Região dos Lagos
+              </button>
+              <button
+                className={!local ? "blue" : ""}
+                onClick={() => region(false)}
+              >
+                Outros destinos
+              </button>
+              <a href="#parceiros">Anunciar ↗</a>
+            </div>
           )}
           <div className="grid">
             {visible.map((c) => {
@@ -246,14 +279,14 @@ function App() {
               return (
                 <article key={c.id}>
                   <button className="card" onClick={() => show(c)}>
-                    <img src={"/" + c.id + ".jpg"} alt="" />
+                    <img src={photo(c.id)} alt="" />
                     <strong>
                       {c.name}
                       <ArrowUpRight />
                     </strong>
                     <small>
                       <MapPin />
-                      {c.country}
+                      {c.stops ? c.spot : c.country}
                     </small>
                   </button>
                   <button
@@ -296,6 +329,7 @@ function App() {
             </>
           )}
         </section>
+        <Regional />
       </main>
       <footer className="wrap">
         Flynow · Planos salvos neste navegador{" "}
@@ -321,20 +355,25 @@ function App() {
         {warning && <p role="alert">Alterações disponíveis só nesta sessão.</p>}
         {city ? (
           <>
-            <img src={"/" + city.id + ".jpg"} alt="" />
+            <img src={photo(city.id)} alt="" />
             <h2>{city.name}</h2>
             <p>{city.tip}</p>
             <button
               className="blue"
               onClick={() =>
-                show(undefined, { name: city.name, date: "", note: "" })
+                show(undefined, {
+                  name: city.name,
+                  date: "",
+                  note: city.stops ? city.stops.join("\n") : "",
+                })
               }
             >
               <Plus />
               Planejar viagem
             </button>
+            <Stops id={city.id} />
             <Info key={city.id} title={city.name} />
-            <Info key={city.spot} title={city.spot} />
+            {!city.stops && <Info key={city.spot} title={city.spot} />}
           </>
         ) : trip ? (
           <form

@@ -368,3 +368,62 @@ textarea {
     transition: none !important;
   }
 }
+.tabs,
+.stop,
+.partners > div:first-child {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.tabs {
+  margin: 18px 0;
+}
+.tabs button {
+  border: 1px solid #d8e3ff;
+  padding: 10px 13px;
+}
+.stop {
+  margin: 15px 0;
+  font-size: 14px;
+}
+.partners > div:first-child {
+  background: #edf5ff;
+  padding: 28px;
+  border-radius: 20px;
+  justify-content: space-between;
+  margin-bottom: 28px;
+}
+.partners p {
+  margin: 10px 0;
+  max-width: 620px;
+}
+.partners article {
+  padding: 20px;
+  overflow-wrap: anywhere;
+}
+select {
+  display: block;
+  padding: 12px;
+  width: 100%;
+  border: 1px solid #bdcbe3;
+  border-radius: 10px;
+  background: white;
+  font: inherit;
+  margin-top: 6px;
+  color: inherit;
+}
+.hero h1 {
+  font-size: clamp(40px, 4.65vw, 72px);
+}
+@media (max-width: 720px) {
+  .hero h1 {
+    font-size: clamp(30px, 9vw, 49px);
+  }
+  .tabs button {
+    font-size: 12px;
+  }
+  .partners > div:first-child {
+    padding: 19px;
+  }
+}
