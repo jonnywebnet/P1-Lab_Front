@@ -4,7 +4,7 @@ Projeto de Laboratório de Programação Front-End em React, TypeScript e Vite.
 
 Dentro de flynow, execute `npm ci` e `npm run dev`. Valide com `npm run lint` e `npm run build`. A saída de produção fica em dist.
 
-A busca ignora acentos e consulta seis cidades da Região dos Lagos e seis outros destinos por cidade, país ou atração. Os detalhes consultam a Wikipédia em português e permitem repetir consultas com erro. Fotos e dicas locais continuam disponíveis sem essa API.
+A busca ignora acentos e consulta seis cidades da Região dos Lagos e seis outros destinos por cidade, país ou atração. Cada card abre uma página interna, por exemplo `/#/cidade/saquarema`. As atrações e os tempos estimados são dados de demonstração em src/guide.ts. As imagens são locais e o mapa externo é opcional.
 
 Favoritos e viagens ficam no localStorage do navegador (flynow-v1). Limpar os dados do site apaga os planos. Não há cadastro, sincronização ou reserva comercial.
 

@@ -1,0 +1,187 @@
+.card {
+  color: inherit;
+}
+.visit,
+.back,
+.actions,
+.meta,
+.actions a {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.visit {
+  margin: 0 18px 18px;
+  padding: 13px;
+  justify-content: center;
+  color: var(--blue);
+  background: #edf4ff;
+  border-radius: 12px;
+  font-size: 14px;
+}
+.card:hover .visit {
+  color: white;
+  background: var(--blue);
+}
+.guide {
+  padding-bottom: 38px;
+}
+.back {
+  width: fit-content;
+  margin: 18px 0;
+  font-size: 14px;
+}
+.cover {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 24px;
+  display: flex;
+  align-items: end;
+  min-height: clamp(240px, 27vw, 365px);
+  padding: 4%;
+  color: white;
+  background: linear-gradient(transparent, #132855);
+}
+.cover img,
+.cover:after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+.cover:after {
+  content: "";
+  background: linear-gradient(15deg, #04193add, transparent 70%);
+  z-index: -1;
+}
+.cover .heart {
+  color: #132855;
+}
+.cover h1 {
+  margin-top: 8px;
+  font-size: clamp(35px, 5vw, 74px);
+}
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2.3fr) minmax(275px, 1fr);
+  gap: 32px;
+  margin: 36px 0;
+}
+.layout p {
+  margin: 10px 0 18px;
+  font-size: 15px;
+}
+.layout aside {
+  position: sticky;
+  top: 18px;
+  align-self: start;
+  background: #f1f6ff;
+  border-radius: 20px;
+  padding: 24px;
+}
+.layout ol {
+  padding: 0 0 0 22px;
+  line-height: 1.55;
+}
+.layout li {
+  padding: 5px 0;
+}
+.layout li::marker {
+  font-weight: 800;
+  color: var(--blue);
+}
+.layout .blue {
+  width: 100%;
+}
+.layout button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.point {
+  display: flex;
+  margin-bottom: 20px;
+}
+.point img {
+  width: 31%;
+  object-fit: cover;
+  min-height: 100%;
+}
+.point > div {
+  padding: 24px;
+}
+.point h3,
+.layout aside h3 {
+  font-size: 21px;
+  letter-spacing: -0.035em;
+}
+.meta {
+  color: #2754bc;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 9px;
+}
+.meta svg {
+  width: 15px;
+  margin-left: 9px;
+}
+.actions {
+  gap: 16px;
+  flex-wrap: wrap;
+  font-size: 13px;
+}
+.actions button {
+  border: 1px solid #d5e0ff;
+  padding: 10px 12px;
+}
+.actions button[aria-pressed="true"] {
+  background: #edf4ff;
+  color: #194fdc;
+}
+.guide details {
+  font-size: 13px;
+  cursor: pointer;
+}
+@media (max-width: 980px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+  .point img {
+    width: 34%;
+  }
+  .layout aside {
+    position: static;
+  }
+}
+@media (max-width: 620px) {
+  .point {
+    display: block;
+  }
+  .point img {
+    width: 100%;
+    aspect-ratio: 1.85;
+    display: block;
+  }
+  .point > div {
+    padding: 18px;
+  }
+  .layout {
+    gap: 3px;
+    margin: 25px 0;
+  }
+  .cover {
+    padding: 22px;
+  }
+  .actions {
+    gap: 10px;
+  }
+  .actions button {
+    font-size: 13px;
+    padding: 10px;
+  }
+  .back {
+    margin: 14px 0;
+  }
+}

@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import { Store, X, MapPin } from "lucide-react";
+import { Store, X } from "lucide-react";
 import { places } from "./places";
 
 type Listing = {
@@ -182,41 +182,6 @@ export default function Regional() {
           <p role="status">{status}</p>
         </form>
       </dialog>
-    </section>
-  );
-}
-
-export function Stops({ id }: { id: string }) {
-  const city = places.find((c) => c.id === id);
-  if (!city) return null;
-  return (
-    <section>
-      <h3>Paradas sugeridas</h3>
-      {city.stops.map((s) => (
-        <a
-          className="stop"
-          key={s}
-          href={
-            "https://www.google.com/maps/search/?api=1&query=" +
-            encodeURIComponent(s + ", " + city.name + ", RJ")
-          }
-          target="_blank"
-          rel="noreferrer"
-        >
-          <MapPin />
-          {s} ↗
-        </a>
-      ))}
-      <p>
-        Foto recortada de{" "}
-        <a href={city.source} target="_blank" rel="noreferrer">
-          {city.author}
-        </a>{" "}
-        ·{" "}
-        <a href={"https://creativecommons.org/licenses/" + city.license + "/"}>
-          CC {city.license.toUpperCase().replace("/", " ")}
-        </a>
-      </p>
     </section>
   );
 }
