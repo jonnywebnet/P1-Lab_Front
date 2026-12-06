@@ -1,42 +1,14 @@
-# FlyNow · Minha Lista de Viagem
+# Flynow
 
-Aplicação da P1 de Laboratório de Programação Front-End, construída com **Vite, React e TypeScript**. A interface apresenta destinos turísticos consultados pela API pública de resumos da Wikipedia e mantém um formulário de contato totalmente controlado no front-end.
+Projeto de Laboratório de Programação Front-End em React, TypeScript e Vite.
 
-## Executar localmente
+Dentro de flynow, execute `npm ci` e `npm run dev`. Valide com `npm run lint` e `npm run build`. A saída de produção fica em dist.
 
-```bash
-npm install
-npm run dev
-```
+A busca ignora acentos e consulta seis destinos por cidade, país ou atração. Os detalhes consultam a Wikipédia em português e permitem repetir consultas com erro. Fotos e dicas locais continuam disponíveis sem essa API.
 
-Para gerar a versão de produção:
+Favoritos e viagens ficam no localStorage do navegador (flynow-v1). Limpar os dados do site apaga os planos. Não há cadastro, sincronização ou reserva comercial.
 
-```bash
-npm run build
-```
+## Imagens
 
-Para verificar as regras do projeto:
-
-```bash
-npm run lint
-```
-
-## Requisitos atendidos
-
-- Componentes separados: `Header`, `DestinoForm` e `DestinoLista`.
-- Formulário controlado por `useState`, sem backend ou envio de dados.
-- Consulta `GET` à API pública da Wikipedia em `src/services/api.ts`, com validação explícita de `res.ok` e status HTTP.
-- Renderização dos destinos com `.map()` e `key` baseada no identificador da API.
-- Estados visuais de carregamento, lista vazia, erro e retry.
-- Layout responsivo em CSS puro.
-
-## API utilizada
-
-A aplicação consulta quatro destinos de viagem em português. Cada destino é uma cidade e possui um ponto turístico ou monumento histórico filho, também carregado pela Wikipedia REST API:
-
-- Rio de Janeiro → Cristo Redentor
-- Paris → Torre Eiffel
-- Roma → Coliseu
-- Salvador → Pelourinho
-
-Nenhuma chave, variável de ambiente ou serviço de backend é necessária.
+- [Salvadorpelourinho.jpg, Andrevruas](https://commons.wikimedia.org/wiki/File:Salvadorpelourinho.jpg), redimensionada e comprimida, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
+- Unsplash: [Paris](https://images.unsplash.com/photo-1502602898657-3e91760cbb34), [Rio](https://images.unsplash.com/photo-1483729558449-99ef09a8c325), [Roma](https://images.unsplash.com/photo-1552832230-c0197dd311b5), [Tóquio](https://images.unsplash.com/photo-1540959733332-eab4deabeeaf), [Porto](https://images.unsplash.com/photo-1555881400-74d7acaacd8b).
