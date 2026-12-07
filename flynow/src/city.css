@@ -185,3 +185,88 @@
     margin: 14px 0;
   }
 }
+.origin {
+  margin-top: 14px;
+  max-width: 455px;
+}
+.origin button,
+.route {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 0;
+  color: #174aba;
+  background: transparent;
+  font-size: 13px;
+  text-align: left;
+}
+.origin span {
+  display: block;
+  font-size: 12px;
+  line-height: 1.55;
+  color: #425475;
+  max-width: 365px;
+}
+.hero .origin {
+  background: #f4f9ffc9;
+  border-radius: 12px;
+  width: fit-content;
+  padding: 0 10px 6px;
+}
+.route {
+  margin-bottom: 14px;
+}
+.offers {
+  margin: 32px 0;
+}
+.choices {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.choices button,
+.offer button {
+  font-size: 13px;
+  border: 1px solid #d9e6fa;
+  padding: 10px;
+}
+.offers button[aria-pressed="true"] {
+  background: #2159e1;
+  color: white;
+}
+.offer {
+  padding: 24px;
+  background: linear-gradient(120deg, #eef6ff, #f7faff);
+  border-radius: 18px;
+  margin-top: 14px;
+}
+.offer b {
+  font-size: 12px;
+  color: #2355ac;
+}
+.offer h3 {
+  margin-top: 10px;
+}
+.subtotal {
+  padding: 16px 0;
+  border-top: 1px solid #cad9ef;
+}
+.subtotal strong {
+  margin: 10px 0;
+  font-size: 18px;
+}
+.layout .subtotal p {
+  font-size: 13px;
+  margin: 5px 0;
+}
+@media (max-width: 720px) {
+  .hero .origin {
+    max-width: 100%;
+  }
+  .hero .origin button {
+    font-size: 12px;
+  }
+  .hero .origin span {
+    font-size: 11px;
+  }
+}

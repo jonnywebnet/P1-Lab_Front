@@ -1,3 +1,4 @@
+import { Origin } from "./Origin";
 import { useEffect, useRef, useState } from "react";
 import {
   Search,
@@ -86,6 +87,7 @@ const clean = (s: string) =>
 const route = (city: City) =>
   "#/cidade/" + clean(city.name).replaceAll(" ", "-");
 function App() {
+  const [origin, setOrigin] = useState("");
   const [local, region] = useState(true);
   const [data, set] = useState(read);
   const [warning, warn] = useState(false);
@@ -188,6 +190,8 @@ function App() {
       </header>
       {current ? (
         <CityPage
+          origin={origin}
+          setOrigin={setOrigin}
           key={current.id}
           city={current}
           cover={photo(current.id)}
@@ -231,6 +235,7 @@ function App() {
                   <span>Buscar</span>
                 </button>
               </form>
+              <Origin origin={origin} setOrigin={setOrigin} />
             </div>
           </div>
           <section className="wrap catalog" ref={list} id="destinos">
