@@ -2,3 +2,4 @@
 1. Auditoria da base ca00186 concluída. Lint e build OK. Segue pesquisa. Sem bloqueio de implementação.
 2a. Base 33bdd44. Piloto com 40 IDs únicos, 9 categorias. Continuar inventário regional.
 2b. Piloto f229a1d. Sete inventários gerados com unicidade por arquivo e créditos verificados. Próximo passo é validar relacionamentos e estruturar serviço.
+3. Inventários 0f8d9ec. Contrato, serviços e validação pré-build. Django manage.py test passou (1 teste em banco temporário destruído). Natal de Luz confirmado para 01–31/12/2026 no detalhe municipal. Integrar interface em seguida.
