@@ -1,0 +1,153 @@
+[
+  {
+    "id": "araruama/praia-da-pontinha",
+    "name": "Praia da Pontinha",
+    "category": "p",
+    "summary": "Uma parada na margem da lagoa para conhecer a Pontinha.",
+    "sources": [
+      "https://mapcarta.com/pt/38368910"
+    ],
+    "verifiedAt": "2026-12-16",
+    "area": "Pontinha",
+    "coords": [
+      -22.8783,
+      -42.3244
+    ]
+  },
+  {
+    "id": "araruama/casa-de-cultura-de-araruama",
+    "name": "Casa de Cultura de Araruama",
+    "category": "c",
+    "summary": "Consulte as exposições de artistas locais antes da visita.",
+    "sources": [
+      "https://araruama.rj.gov.br/public/noticia/artista-noelcy-faustino-celebra-80-anos-de-vida-e-50-de-arte-em-exposicao-na-casa-de-cultura-de-araruama"
+    ],
+    "verifiedAt": "2026-12-16"
+  },
+  {
+    "id": "araruama/hotel-orla-de-araruama",
+    "name": "Hotel Orla de Araruama",
+    "category": "h",
+    "summary": "Hospedagem no Centro de frente para a laguna.",
+    "sources": [
+      "https://www.hotelorladeararuama.com.br/"
+    ],
+    "verifiedAt": "2026-12-16",
+    "area": "Centro",
+    "website": "https://www.hotelorladeararuama.com.br/"
+  },
+  {
+    "id": "araruama/belisque-restaurante-e-choperia",
+    "name": "Belisquê Restaurante e Choperia",
+    "category": "g",
+    "summary": "Refeição ou petisco durante um passeio pela praça.",
+    "sources": [
+      "https://restaurantguru.com.br/Belisque-Restaurante-e-Choperia-Araruama"
+    ],
+    "verifiedAt": "2026-12-16",
+    "address": "Praça Menino João Hélio"
+  },
+  {
+    "id": "araruama/praia-de-iguabinha",
+    "name": "Praia de Iguabinha",
+    "category": "p",
+    "summary": "Explore o calçadão da orla no quinto distrito.",
+    "sources": [
+      "https://www.araruama.rj.gov.br/noticia/prefeitura-inaugura-a-linda-orla-de-iguabinha-as-margens-da-laguna-de-araruama"
+    ],
+    "verifiedAt": "2026-12-16",
+    "area": "Iguabinha"
+  },
+  {
+    "id": "araruama/praia-do-barbudo",
+    "name": "Praia do Barbudo",
+    "category": "p",
+    "summary": "Referência para conhecer o trecho municipal da Translagunar.",
+    "sources": [
+      "https://araruama.rj.gov.br/public/index.php/noticia/araruama-inaugura-trecho-da-trilha-translagunar-e-reforca-ecoturismo-na-regiao-dos-lagos"
+    ],
+    "verifiedAt": "2026-12-16"
+  },
+  {
+    "id": "araruama/trilha-translagunar-de-araruama",
+    "name": "Trilha Translagunar de Araruama",
+    "category": "n",
+    "summary": "Percurso entre paisagens de lagoa e antigas salinas. Consulte os trechos sinalizados e abertos.",
+    "sources": [
+      "https://araruama.rj.gov.br/public/index.php/noticia/araruama-inaugura-trecho-da-trilha-translagunar-e-reforca-ecoturismo-na-regiao-dos-lagos"
+    ],
+    "verifiedAt": "2026-12-16"
+  },
+  {
+    "id": "araruama/orla-oscar-niemeyer",
+    "name": "Orla Oscar Niemeyer",
+    "category": "e",
+    "summary": "Caminhada urbana no percurso da Translagunar.",
+    "sources": [
+      "https://araruama.rj.gov.br/public/index.php/noticia/araruama-inaugura-trecho-da-trilha-translagunar-e-reforca-ecoturismo-na-regiao-dos-lagos"
+    ],
+    "verifiedAt": "2026-12-16"
+  },
+  {
+    "id": "araruama/lagoa-de-araruama",
+    "name": "Lagoa de Araruama",
+    "category": "p",
+    "summary": "Observe as velas de windsurf e kitesurf na lagoa.",
+    "sources": [
+      "https://www.turismo.rj.gov.br/cidades/araruama/"
+    ],
+    "verifiedAt": "2026-12-16"
+  },
+  {
+    "id": "araruama/orla-da-lagoa-de-praia-seca",
+    "name": "Orla da Lagoa de Praia Seca",
+    "category": "p",
+    "summary": "Conheça o lado lagunar do distrito antes de seguir para o mar.",
+    "sources": [
+      "https://araruama.rj.gov.br/public/index.php/noticia/araruama-inaugura-trecho-da-trilha-translagunar-e-reforca-ecoturismo-na-regiao-dos-lagos"
+    ],
+    "verifiedAt": "2026-12-16",
+    "area": "Praia Seca"
+  },
+  {
+    "id": "araruama/praia-seca",
+    "name": "Praia Seca",
+    "category": "p",
+    "summary": "Distrito de praias oceânicas para observar o surfe e a pesca.",
+    "sources": [
+      "https://www.turismo.rj.gov.br/cidades/araruama/"
+    ],
+    "verifiedAt": "2026-12-16"
+  },
+  {
+    "id": "araruama/praca-menino-joao-helio",
+    "name": "Praça Menino João Hélio",
+    "category": "e",
+    "summary": "Ponto de encontro para combinar o passeio pela praça com uma refeição.",
+    "sources": [
+      "https://araruama.rj.gov.br/public/noticia/prefeitura-inaugura-a-nova-sede-da-superintendencia-da-terceira-idade-na-praca-menino-joao-helio"
+    ],
+    "verifiedAt": "2026-12-16"
+  },
+  {
+    "id": "araruama/teatro-municipal-de-araruama",
+    "name": "Teatro Municipal de Araruama",
+    "category": "c",
+    "summary": "Espaço de encontros e apresentações. Confira a programação aberta ao público.",
+    "sources": [
+      "https://www.araruama.rj.gov.br/storage/content/publicacoes/atas-oficiais-editais/37777/arquivos/69d820b2b9c77cnfez.pdf"
+    ],
+    "verifiedAt": "2026-12-16"
+  },
+  {
+    "id": "araruama/hotel-pousada-figueiredo",
+    "name": "Hotel Pousada Figueiredo",
+    "category": "h",
+    "summary": "Alternativa de hospedagem nas proximidades da lagoa.",
+    "sources": [
+      "https://pousadafigueiredo.com/"
+    ],
+    "verifiedAt": "2026-12-16",
+    "website": "https://pousadafigueiredo.com/"
+  }
+]

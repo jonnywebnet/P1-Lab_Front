@@ -1,0 +1,210 @@
+[
+  {
+    "id": "armacao-dos-buzios/praia-de-geriba",
+    "name": "Praia de Geribá",
+    "category": "p",
+    "summary": "Observe o surfe e siga pelo canto da praia em direção à Ferradurinha.",
+    "sources": [
+      "https://guia.melhoresdestinos.com.br/praias-de-buzios-193-2366-p.html",
+      "https://mapcarta.com/pt/38366824"
+    ],
+    "verifiedAt": "2026-12-16",
+    "coords": [
+      -22.78039,
+      -41.91006
+    ]
+  },
+  {
+    "id": "armacao-dos-buzios/rua-das-pedras",
+    "name": "Rua das Pedras",
+    "category": "b",
+    "summary": "Passeio noturno entre vitrines, restaurantes e bares.",
+    "sources": [
+      "https://www.turismo.rj.gov.br/cidades/armacao-dos-buzios/",
+      "https://guia.melhoresdestinos.com.br/pontos-turisticos-de-buzios-193-2365-p.html/"
+    ],
+    "verifiedAt": "2026-12-16"
+  },
+  {
+    "id": "armacao-dos-buzios/orla-bardot",
+    "name": "Orla Bardot",
+    "category": "n",
+    "summary": "Caminhe junto aos barcos da Armação observando as esculturas.",
+    "sources": [
+      "https://www.turismo.rj.gov.br/cidades/armacao-dos-buzios/",
+      "https://guia.melhoresdestinos.com.br/orla-bardot-193-5348-l.html"
+    ],
+    "verifiedAt": "2026-12-16"
+  },
+  {
+    "id": "armacao-dos-buzios/porto-da-barra",
+    "name": "Porto da Barra",
+    "category": "g",
+    "summary": "Polo gastronômico para comparar cardápios antes do jantar.",
+    "sources": [
+      "https://www.turismo.rj.gov.br/cidades/armacao-dos-buzios/"
+    ],
+    "verifiedAt": "2026-12-16"
+  },
+  {
+    "id": "armacao-dos-buzios/pousada-byblos",
+    "name": "Pousada Byblos",
+    "category": "h",
+    "summary": "Hospedagem em frente à Orla Bardot. Consulte a política de idade.",
+    "sources": [
+      "https://pousadabyblos.com.br/"
+    ],
+    "verifiedAt": "2026-12-16",
+    "website": "https://pousadabyblos.com.br/"
+  },
+  {
+    "id": "armacao-dos-buzios/estatua-de-brigitte-bardot",
+    "name": "Estátua de Brigitte Bardot",
+    "category": "c",
+    "summary": "Homenagem à atriz no caminho para a Rua das Pedras.",
+    "sources": [
+      "https://guia.melhoresdestinos.com.br/orla-bardot-193-5348-l.html"
+    ],
+    "verifiedAt": "2026-12-16"
+  },
+  {
+    "id": "armacao-dos-buzios/estatua-de-juscelino-kubitschek",
+    "name": "Estátua de Juscelino Kubitschek",
+    "category": "c",
+    "summary": "Procure a figura do ex-presidente junto à orla.",
+    "sources": [
+      "https://guia.melhoresdestinos.com.br/orla-bardot-193-5348-l.html"
+    ],
+    "verifiedAt": "2026-12-16"
+  },
+  {
+    "id": "armacao-dos-buzios/monumento-aos-tres-pescadores",
+    "name": "Monumento aos Três Pescadores",
+    "category": "c",
+    "summary": "Observe da orla a homenagem à tradição pesqueira.",
+    "sources": [
+      "https://guia.melhoresdestinos.com.br/orla-bardot-193-5348-l.html"
+    ],
+    "verifiedAt": "2026-12-16"
+  },
+  {
+    "id": "armacao-dos-buzios/praia-da-armacao",
+    "name": "Praia da Armação",
+    "category": "p",
+    "summary": "Cenário de barcos e casarões para apreciar do calçadão.",
+    "sources": [
+      "https://guia.melhoresdestinos.com.br/orla-bardot-193-5348-l.html"
+    ],
+    "verifiedAt": "2026-12-16"
+  },
+  {
+    "id": "armacao-dos-buzios/rua-turibio-de-farias",
+    "name": "Rua Turíbio de Farias",
+    "category": "g",
+    "summary": "Alternativa gastronômica ao movimento da Rua das Pedras.",
+    "sources": [
+      "https://www.turismo.rj.gov.br/cidades/armacao-dos-buzios/"
+    ],
+    "verifiedAt": "2026-12-16"
+  },
+  {
+    "id": "armacao-dos-buzios/praia-da-azeda",
+    "name": "Praia da Azeda",
+    "category": "p",
+    "summary": "A chegada pela Praia dos Ossos inclui uma escadaria.",
+    "sources": [
+      "https://guia.melhoresdestinos.com.br/praias-de-buzios-193-2366-p.html"
+    ],
+    "verifiedAt": "2026-12-16"
+  },
+  {
+    "id": "armacao-dos-buzios/praia-da-azedinha",
+    "name": "Praia da Azedinha",
+    "category": "p",
+    "summary": "Pequena faixa de areia vizinha à Azeda, com menos estrutura.",
+    "sources": [
+      "https://guia.melhoresdestinos.com.br/praias-de-buzios-193-2366-p.html"
+    ],
+    "verifiedAt": "2026-12-16"
+  },
+  {
+    "id": "armacao-dos-buzios/praia-dos-ossos",
+    "name": "Praia dos Ossos",
+    "category": "p",
+    "summary": "Referência de partida para o percurso a pé até a Azeda.",
+    "sources": [
+      "https://guia.melhoresdestinos.com.br/praias-de-buzios-193-2366-p.html"
+    ],
+    "verifiedAt": "2026-12-16"
+  },
+  {
+    "id": "armacao-dos-buzios/praia-da-ferradura",
+    "name": "Praia da Ferradura",
+    "category": "p",
+    "summary": "Enseada procurada por famílias. O canto esquerdo costuma ser disputado.",
+    "sources": [
+      "https://guia.melhoresdestinos.com.br/praias-de-buzios-193-2366-p.html"
+    ],
+    "verifiedAt": "2026-12-16"
+  },
+  {
+    "id": "armacao-dos-buzios/praia-da-ferradurinha",
+    "name": "Praia da Ferradurinha",
+    "category": "p",
+    "summary": "Pequena praia com acesso pelo lado de Geribá.",
+    "sources": [
+      "https://guia.melhoresdestinos.com.br/praias-de-buzios-193-2366-p.html"
+    ],
+    "verifiedAt": "2026-12-16"
+  },
+  {
+    "id": "armacao-dos-buzios/praia-brava",
+    "name": "Praia Brava",
+    "category": "p",
+    "summary": "Observe a formação rochosa que divide a faixa de areia.",
+    "sources": [
+      "https://guia.melhoresdestinos.com.br/praias-de-buzios-193-2366-p.html"
+    ],
+    "verifiedAt": "2026-12-16"
+  },
+  {
+    "id": "armacao-dos-buzios/praia-do-forno",
+    "name": "Praia do Forno",
+    "category": "p",
+    "summary": "Praia junto à estrada, com fundo que se aprofunda.",
+    "sources": [
+      "https://guia.melhoresdestinos.com.br/praias-de-buzios-193-2366-p.html"
+    ],
+    "verifiedAt": "2026-12-16"
+  },
+  {
+    "id": "armacao-dos-buzios/praia-da-tartaruga",
+    "name": "Praia da Tartaruga",
+    "category": "p",
+    "summary": "Combine a praia com uma refeição nos restaurantes do entorno.",
+    "sources": [
+      "https://guia.melhoresdestinos.com.br/praias-de-buzios-193-2366-p.html"
+    ],
+    "verifiedAt": "2026-12-16"
+  },
+  {
+    "id": "armacao-dos-buzios/praia-de-joao-fernandes",
+    "name": "Praia de João Fernandes",
+    "category": "p",
+    "summary": "Inclua a praia em uma visita à vizinha João Fernandinho.",
+    "sources": [
+      "https://guia.melhoresdestinos.com.br/praias-de-buzios-193-2366-p.html"
+    ],
+    "verifiedAt": "2026-12-16"
+  },
+  {
+    "id": "armacao-dos-buzios/praia-de-joao-fernandinho",
+    "name": "Praia de João Fernandinho",
+    "category": "p",
+    "summary": "Alternativa menor para quem já está em João Fernandes.",
+    "sources": [
+      "https://guia.melhoresdestinos.com.br/praias-de-buzios-193-2366-p.html"
+    ],
+    "verifiedAt": "2026-12-16"
+  }
+]

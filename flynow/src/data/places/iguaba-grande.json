@@ -1,0 +1,125 @@
+[
+  {
+    "id": "iguaba-grande/praia-do-centro",
+    "name": "Praia do Centro",
+    "category": "p",
+    "summary": "Caminhe pela orla emoldurada por palmeiras imperiais.",
+    "sources": [
+      "https://www.turismo.rj.gov.br/cidades/iguaba-grande/",
+      "https://iguaba.rj.gov.br/turismo/praia-do-centro/"
+    ],
+    "verifiedAt": "2026-12-16",
+    "area": "Centro"
+  },
+  {
+    "id": "iguaba-grande/casa-de-cultura",
+    "name": "Casa de Cultura",
+    "category": "c",
+    "summary": "Espaço de arte local na Praça Edyla Pinheiro.",
+    "sources": [
+      "https://www.turismo.rj.gov.br/cidades/iguaba-grande/"
+    ],
+    "verifiedAt": "2026-12-16",
+    "area": "Centro"
+  },
+  {
+    "id": "iguaba-grande/nova-roma-restaurante-e-pizzaria",
+    "name": "Nova Roma Restaurante e Pizzaria",
+    "category": "g",
+    "summary": "Opção de pizza na esquina da Estrada da Capivara com Nossa Senhora de Nazareth.",
+    "sources": [
+      "https://www.turismo.rj.gov.br/cidades/iguaba-grande/"
+    ],
+    "verifiedAt": "2026-12-16",
+    "area": "Cidade Nova"
+  },
+  {
+    "id": "iguaba-grande/pousada-das-andorinhas",
+    "name": "Pousada das Andorinhas",
+    "category": "h",
+    "summary": "Hospedagem junto à RJ-106.",
+    "sources": [
+      "https://www.turismo.rj.gov.br/cidades/iguaba-grande/"
+    ],
+    "verifiedAt": "2026-12-16",
+    "area": "Laguna Azul",
+    "address": "Rodovia Amaral Peixoto, 167",
+    "phone": "(22) 2624-2104"
+  },
+  {
+    "id": "iguaba-grande/capela-de-nossa-senhora-da-conceicao",
+    "name": "Capela de Nossa Senhora da Conceição",
+    "category": "c",
+    "summary": "Um marco religioso do século XVIII. Confira a abertura para visitas.",
+    "sources": [
+      "https://www.turismo.rj.gov.br/cidades/iguaba-grande/"
+    ],
+    "verifiedAt": "2026-12-16"
+  },
+  {
+    "id": "iguaba-grande/praca-da-biblia",
+    "name": "Praça da Bíblia",
+    "category": "e",
+    "summary": "Observe os lagos da praça durante um passeio por Sapeatiba Mirim.",
+    "sources": [
+      "https://www.turismo.rj.gov.br/cidades/iguaba-grande/"
+    ],
+    "verifiedAt": "2026-12-16",
+    "area": "Sapeatiba Mirim"
+  },
+  {
+    "id": "iguaba-grande/praca-da-estacao",
+    "name": "Praça da Estação",
+    "category": "e",
+    "summary": "Combine a pista de skate com a quadra poliesportiva.",
+    "sources": [
+      "https://www.turismo.rj.gov.br/cidades/iguaba-grande/"
+    ],
+    "verifiedAt": "2026-12-16",
+    "area": "Estação"
+  },
+  {
+    "id": "iguaba-grande/praca-edyla-pinheiro",
+    "name": "Praça Edyla Pinheiro",
+    "category": "e",
+    "summary": "Parada central para combinar com a Casa de Cultura.",
+    "sources": [
+      "https://www.turismo.rj.gov.br/cidades/iguaba-grande/"
+    ],
+    "verifiedAt": "2026-12-16",
+    "area": "Centro"
+  },
+  {
+    "id": "iguaba-grande/horto-municipal",
+    "name": "Horto Municipal",
+    "category": "n",
+    "summary": "Área verde em Chácara das Rosas. Confirme a visita com o Meio Ambiente.",
+    "sources": [
+      "https://www.turismo.rj.gov.br/cidades/iguaba-grande/"
+    ],
+    "verifiedAt": "2026-12-16",
+    "area": "Chácara das Rosas"
+  },
+  {
+    "id": "iguaba-grande/ilha-de-santa-rita",
+    "name": "Ilha de Santa Rita",
+    "category": "n",
+    "summary": "Conheça as histórias da ilha a partir da orla. Não há indicação de desembarque.",
+    "sources": [
+      "https://www.turismo.rj.gov.br/cidades/iguaba-grande/"
+    ],
+    "verifiedAt": "2026-12-16"
+  },
+  {
+    "id": "iguaba-grande/tempero-mineiro",
+    "name": "Tempero Mineiro",
+    "category": "g",
+    "summary": "Uma opção para almoço no bairro São Miguel. Confirme o horário.",
+    "sources": [
+      "https://www.turismo.rj.gov.br/cidades/iguaba-grande/"
+    ],
+    "verifiedAt": "2026-12-16",
+    "area": "São Miguel",
+    "address": "Rua Bela Vista"
+  }
+]

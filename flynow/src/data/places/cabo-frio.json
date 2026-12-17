@@ -1,0 +1,208 @@
+[
+  {
+    "id": "cabo-frio/praia-do-forte",
+    "name": "Praia do Forte",
+    "category": "p",
+    "summary": "Areia fina e clara na faixa central da cidade.",
+    "sources": [
+      "https://www.turismo.rj.gov.br/cidades/cabo-frio/"
+    ],
+    "verifiedAt": "2026-12-16"
+  },
+  {
+    "id": "cabo-frio/forte-sao-mateus",
+    "name": "Forte São Mateus",
+    "category": "c",
+    "summary": "Observe o litoral a partir da fortificação também chamada São Matheus. Confira o acesso interno.",
+    "sources": [
+      "https://www.turismo.rj.gov.br/cidades/cabo-frio/",
+      "https://mapcarta.com/pt/38367176"
+    ],
+    "verifiedAt": "2026-12-16",
+    "coords": [
+      -22.88535,
+      -42.0081
+    ]
+  },
+  {
+    "id": "cabo-frio/bairro-da-passagem",
+    "name": "Bairro da Passagem",
+    "category": "g",
+    "summary": "Polo gastronômico entre ruas históricas. Combine com o Largo São Benedito.",
+    "sources": [
+      "https://www.turismo.rj.gov.br/cidades/cabo-frio/"
+    ],
+    "verifiedAt": "2026-12-16"
+  },
+  {
+    "id": "cabo-frio/malibu-palace-hotel",
+    "name": "Malibu Palace Hotel",
+    "category": "h",
+    "summary": "Hospedagem em frente à Praia do Forte.",
+    "sources": [
+      "https://www.malibupalace.com.br/"
+    ],
+    "verifiedAt": "2026-12-16",
+    "website": "https://www.malibupalace.com.br/"
+  },
+  {
+    "id": "cabo-frio/rua-dos-biquinis",
+    "name": "Rua dos Biquínis",
+    "category": "l",
+    "summary": "Percorra as vitrines especializadas em moda praia.",
+    "sources": [
+      "https://www.turismo.rj.gov.br/cidades/cabo-frio/"
+    ],
+    "verifiedAt": "2026-12-16"
+  },
+  {
+    "id": "cabo-frio/largo-sao-benedito",
+    "name": "Largo São Benedito",
+    "category": "b",
+    "summary": "Ponto de encontro noturno em torno da igreja histórica.",
+    "sources": [
+      "https://www.turismo.rj.gov.br/cidades/cabo-frio/"
+    ],
+    "verifiedAt": "2026-12-16"
+  },
+  {
+    "id": "cabo-frio/igreja-de-sao-benedito",
+    "name": "Igreja de São Benedito",
+    "category": "c",
+    "summary": "Observe a fachada da igreja do século XVIII no largo.",
+    "sources": [
+      "https://www.turismo.rj.gov.br/cidades/cabo-frio/"
+    ],
+    "verifiedAt": "2026-12-16"
+  },
+  {
+    "id": "cabo-frio/casa-de-cultura-jose-de-dome",
+    "name": "Casa de Cultura José de Dome",
+    "category": "c",
+    "summary": "Confira as exposições do espaço conhecido como Charitas.",
+    "sources": [
+      "https://www.turismo.rj.gov.br/cidades/cabo-frio/"
+    ],
+    "verifiedAt": "2026-12-16"
+  },
+  {
+    "id": "cabo-frio/igreja-nossa-senhora-da-assuncao",
+    "name": "Igreja Nossa Senhora da Assunção",
+    "category": "c",
+    "summary": "Patrimônio de origem colonial no coração da cidade.",
+    "sources": [
+      "https://www.turismo.rj.gov.br/cidades/cabo-frio/"
+    ],
+    "verifiedAt": "2026-12-16"
+  },
+  {
+    "id": "cabo-frio/morro-da-guia",
+    "name": "Morro da Guia",
+    "category": "n",
+    "summary": "Vista panorâmica do Centro junto à capela.",
+    "sources": [
+      "https://www.turismo.rj.gov.br/cidades/cabo-frio/"
+    ],
+    "verifiedAt": "2026-12-16"
+  },
+  {
+    "id": "cabo-frio/fonte-do-itajuru",
+    "name": "Fonte do Itajuru",
+    "category": "n",
+    "summary": "Parque arborizado para um piquenique.",
+    "sources": [
+      "https://www.turismo.rj.gov.br/cidades/cabo-frio/"
+    ],
+    "verifiedAt": "2026-12-16"
+  },
+  {
+    "id": "cabo-frio/mirante-do-arpoador",
+    "name": "Mirante do Arpoador",
+    "category": "n",
+    "summary": "Veja a Ilha do Japonês e a Boca da Barra do alto.",
+    "sources": [
+      "https://www.turismo.rj.gov.br/cidades/cabo-frio/"
+    ],
+    "verifiedAt": "2026-12-16"
+  },
+  {
+    "id": "cabo-frio/ilha-do-japones",
+    "name": "Ilha do Japonês",
+    "category": "n",
+    "summary": "Consulte na Passagem as travessias autorizadas e os limites de visitação.",
+    "sources": [
+      "https://www.turismo.rj.gov.br/cidades/cabo-frio/"
+    ],
+    "verifiedAt": "2026-12-16"
+  },
+  {
+    "id": "cabo-frio/praia-do-pero",
+    "name": "Praia do Peró",
+    "category": "p",
+    "summary": "Orla com estrutura para passar o dia.",
+    "sources": [
+      "https://www.turismo.rj.gov.br/cidades/cabo-frio/"
+    ],
+    "verifiedAt": "2026-12-16"
+  },
+  {
+    "id": "cabo-frio/praia-das-conchas",
+    "name": "Praia das Conchas",
+    "category": "p",
+    "summary": "Combine a paisagem da enseada com uma pausa nos quiosques.",
+    "sources": [
+      "https://www.turismo.rj.gov.br/cidades/cabo-frio/"
+    ],
+    "verifiedAt": "2026-12-16"
+  },
+  {
+    "id": "cabo-frio/praia-do-foguete",
+    "name": "Praia do Foguete",
+    "category": "p",
+    "summary": "Observe o encontro das paisagens de mar e laguna.",
+    "sources": [
+      "https://www.turismo.rj.gov.br/cidades/cabo-frio/"
+    ],
+    "verifiedAt": "2026-12-16"
+  },
+  {
+    "id": "cabo-frio/praia-das-dunas",
+    "name": "Praia das Dunas",
+    "category": "p",
+    "summary": "Trecho de areia para caminhar e observar esportes.",
+    "sources": [
+      "https://www.turismo.rj.gov.br/cidades/cabo-frio/"
+    ],
+    "verifiedAt": "2026-12-16"
+  },
+  {
+    "id": "cabo-frio/praia-das-palmeiras",
+    "name": "Praia das Palmeiras",
+    "category": "p",
+    "summary": "Procure as aves ao entardecer junto às palmeiras.",
+    "sources": [
+      "https://www.turismo.rj.gov.br/cidades/cabo-frio/"
+    ],
+    "verifiedAt": "2026-12-16"
+  },
+  {
+    "id": "cabo-frio/boulevard-canal",
+    "name": "Boulevard Canal",
+    "category": "g",
+    "summary": "Escolha onde comer durante o passeio pelo canal.",
+    "sources": [
+      "https://www.turismo.rj.gov.br/cidades/cabo-frio/"
+    ],
+    "verifiedAt": "2026-12-16"
+  },
+  {
+    "id": "cabo-frio/rua-porto-alegre",
+    "name": "Rua Porto Alegre",
+    "category": "b",
+    "summary": "Área de bares e restaurantes para explorar no fim do dia.",
+    "sources": [
+      "https://www.turismo.rj.gov.br/cidades/cabo-frio/"
+    ],
+    "verifiedAt": "2026-12-16"
+  }
+]
