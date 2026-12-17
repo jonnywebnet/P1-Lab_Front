@@ -1,7 +1,7 @@
 import cities from "../data/cities.json";
 import labels from "../data/categories.json";
 import events from "../data/events.json";
-export const categories:Record<string,string>=labels;
+export const categories: Record<string, string> = labels;
 export type City = (typeof cities)[number];
 export type Place = {
   id: string;

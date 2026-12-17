@@ -35,16 +35,17 @@
     "verifiedAt": "2026-12-16"
   },
   {
-    "id": "sao-pedro-da-aldeia/pousada-aldeia-dos-ventos",
-    "name": "Pousada Aldeia dos Ventos",
+    "id": "sao-pedro-da-aldeia/pousada-enseada-das-garcas",
+    "name": "Pousada Enseada das Garças",
     "category": "h",
-    "summary": "Base para conhecer o centro histórico.",
+    "summary": "Hospedagem na região da Praia do Sudoeste para combinar com atividades náuticas.",
     "sources": [
-      "https://www.turismo.rj.gov.br/cidades/sao-pedro-da-aldeia/"
+      "https://www.turismo.rj.gov.br/cidades/sao-pedro-da-aldeia/",
+      "https://www.enseadadasgarcas.com.br/localizacao"
     ],
     "verifiedAt": "2026-12-16",
-    "area": "Centro",
-    "website": "https://www.pousadaaldeiadosventos.com.br/"
+    "area": "Sudoeste",
+    "website": "https://www.enseadadasgarcas.com.br/localizacao"
   },
   {
     "id": "sao-pedro-da-aldeia/igreja-matriz-de-sao-pedro",

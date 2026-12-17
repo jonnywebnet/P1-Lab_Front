@@ -121,5 +121,20 @@
     "verifiedAt": "2026-12-16",
     "area": "São Miguel",
     "address": "Rua Bela Vista"
+  },
+  {
+    "id": "iguaba-grande/praia-da-ponta-da-farinha",
+    "name": "Praia da Ponta da Farinha",
+    "category": "n",
+    "summary": "Reserva com acesso por trilha. Não há banheiros nem comércio. Leve água, recolha o lixo e respeite a proibição de fogo e caixas de som.",
+    "sources": [
+      "https://iguaba.rj.gov.br/turismo/ponta-da-farinha-2/",
+      "https://mapcarta.com/pt/W1377779371"
+    ],
+    "verifiedAt": "2026-12-16",
+    "coords": [
+      -22.85314,
+      -42.19905
+    ]
   }
 ]

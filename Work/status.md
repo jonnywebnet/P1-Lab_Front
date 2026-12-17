@@ -5,3 +5,4 @@
 3. Inventários 0f8d9ec. Contrato, serviços e validação pré-build. Django manage.py test passou (1 teste em banco temporário destruído). Natal de Luz confirmado para 01–31/12/2026 no detalhe municipal. Integrar interface em seguida.
 4. Estrutura 8c36114. Rotas, busca, mapa sob demanda, favoritos e roteiro integrados. Lint e build OK. Validar navegador após instalar binário funcional, integrar colaboração e agenda.
 5. Base fcc9726. Agenda, serviços e contribuição local disponíveis. Lint/build OK. Chromium 360 px confirmou retorno, agenda, geração de correção e ajuste do botão Buscar. Segue bateria completa.
+6a. Base f88d782. Teste Chromium completo passou nas cinco larguras e 143 fichas. Adicionados terminais, gastronomia, feira e 8º marcador. Confirmar tiles externos, revisão final e PR.

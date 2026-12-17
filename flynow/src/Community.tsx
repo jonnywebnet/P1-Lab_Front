@@ -4,6 +4,7 @@ import {
   getCity,
   getPlace,
   listCities,
+  listPlaces,
   listEvents,
   today,
   type City,
@@ -76,6 +77,35 @@ export function Services({ city }: { city: City }) {
     <>
       <details className="panel">
         <summary>Chegada, transporte e previsão</summary>
+        {listPlaces()
+          .filter(
+            (place) =>
+              place.category === "s" && place.id.startsWith(city.id + "/"),
+          )
+          .map((place) => (
+            <p key={place.id}>
+              <a href={"/cidades/" + place.id}>{place.name}</a> ·{" "}
+              {place.summary}
+            </p>
+          ))}
+        {city.id === "arraial-do-cabo" && (
+          <a href="https://www.autoviacao1001.com.br/passagem-de-onibus-arraial-do-cabo">
+            Ônibus para Arraial do Cabo ↗
+          </a>
+        )}
+        {city.id === "iguaba-grande" && (
+          <p>
+            Na RJ-106, confira a parada mais próxima da sua hospedagem antes de
+            desembarcar na região da lagoa.
+          </p>
+        )}
+        {city.id === "sao-pedro-da-aldeia" && (
+          <p>
+            Para ficar na Praia do Sudoeste, planeje também o deslocamento entre
+            o Centro e a orla.
+          </p>
+        )}
+
         <p>
           Vem de outro estado? De ônibus, pesquise a cidade de desembarque e a
           volta antes de reservar. Confira as conexões locais com a operadora.

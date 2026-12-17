@@ -206,5 +206,26 @@
       "https://guia.melhoresdestinos.com.br/praias-de-buzios-193-2366-p.html"
     ],
     "verifiedAt": "2026-12-16"
+  },
+  {
+    "id": "armacao-dos-buzios/terminal-rodoviario",
+    "name": "Terminal Rodoviário de Búzios",
+    "category": "s",
+    "summary": "Ponto de embarque indicado pela 1001. Confira a parada no bilhete antes de sair.",
+    "sources": [
+      "https://www.autoviacao1001.com.br/passagem-de-onibus-buzios"
+    ],
+    "verifiedAt": "2026-12-16",
+    "address": "Estrada da Usina Velha, 444"
+  },
+  {
+    "id": "armacao-dos-buzios/chez-michou",
+    "name": "Chez Michou",
+    "category": "g",
+    "summary": "Crepes e música para incluir na passagem pelo Centro.",
+    "sources": [
+      "https://guia.melhoresdestinos.com.br/restaurantes-em-buzios-193-2363-p.html/"
+    ],
+    "verifiedAt": "2026-12-16"
   }
 ]

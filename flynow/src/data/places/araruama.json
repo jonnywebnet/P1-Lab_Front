@@ -149,5 +149,26 @@
     ],
     "verifiedAt": "2026-12-16",
     "website": "https://pousadafigueiredo.com/"
+  },
+  {
+    "id": "araruama/feira-do-artesao",
+    "name": "Feira do Artesão",
+    "category": "l",
+    "summary": "Peças de artesãos locais no espaço da Feira do Produtor. A prefeitura anunciou segundas das 9h às 17h. Confirme em feriados.",
+    "sources": [
+      "https://araruama.rj.gov.br/public/index.php/noticia/prefeitura-de-araruama-inaugura-feira-do-artesao-no-centro-e-abre-espaco-para-valorizar-a-producao-artesanal-do-municipio-40265"
+    ],
+    "verifiedAt": "2026-12-16",
+    "area": "Centro"
+  },
+  {
+    "id": "araruama/rodoviaria",
+    "name": "Rodoviária de Araruama",
+    "category": "s",
+    "summary": "Para quem vem de Niterói, consulte as partidas e os dias de operação da linha.",
+    "sources": [
+      "https://www.autoviacao1001.com.br/linhas"
+    ],
+    "verifiedAt": "2026-12-16"
   }
 ]

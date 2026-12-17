@@ -471,5 +471,16 @@
     "area": "Rio Seco",
     "address": "Estrada do Rio Seco, 115",
     "phone": "(22) 99969-1969"
+  },
+  {
+    "id": "saquarema/terminal-rodoviario",
+    "name": "Terminal Rodoviário de Saquarema",
+    "category": "s",
+    "summary": "Confira o desembarque no bilhete. Bacaxá e Saquarema aparecem como destinos distintos na operadora.",
+    "sources": [
+      "https://dos.saquarema.rj.gov.br/wp-content/uploads/2026/11/D.O.S.-2025-8.pdf#page=131"
+    ],
+    "verifiedAt": "2026-12-16",
+    "website": "https://www.autoviacao1001.com.br/"
   }
 ]

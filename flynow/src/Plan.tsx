@@ -35,6 +35,7 @@ export function Add({ p, s }: { p: Place; s: Store }) {
         });
         history.pushState(null, "", "/roteiro");
         window.dispatchEvent(new PopStateEvent("popstate"));
+        window.scrollTo(0, 0);
       }}
     >
       <label>

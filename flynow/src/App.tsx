@@ -135,7 +135,7 @@ function Home({ s }: { s: Store }) {
       <h2>O que você quer fazer?</h2>
       <div className="chips">
         {Object.entries(categories).map(([id, name]) => {
-          const Icon = icons[id];
+          const Icon = icons[id] || Info;
           return (
             <a key={id} href={"/explorar?categoria=" + id}>
               <Icon />
@@ -167,7 +167,7 @@ function Home({ s }: { s: Store }) {
   );
 }
 function Card({ p, s }: { p: Place; s: Store }) {
-  const Icon = icons[p.category],
+  const Icon = icons[p.category] || Info,
     c = cityOf(p);
   return (
     <article className={"card " + p.category}>
@@ -416,9 +416,13 @@ function Detail({ p, s }: { p: Place; s: Store }) {
 }
 export default function App() {
   const s = usePlan();
-  const [{ url }, navigate] = useState({ url: location.href });
+  const [{ url, revision }, navigate] = useState({
+    url: location.href,
+    revision: 0,
+  });
   useEffect(() => {
-    const back = () => navigate({ url: location.href });
+    const back = () =>
+      navigate((prev) => ({ url: location.href, revision: prev.revision + 1 }));
     function click(e: MouseEvent) {
       const a = e.target instanceof Element ? e.target.closest("a") : null;
       if (
@@ -458,7 +462,7 @@ export default function App() {
       .querySelector("meta[name=description]")
       ?.setAttribute(
         "content",
-        place?.summary || city?.summary || brand.description,
+        place?.summary || city?.summary || title + " · " + brand.description,
       );
     document.querySelector("main")?.focus({ preventScroll: true });
   }, [url, city, place]);
@@ -491,7 +495,7 @@ export default function App() {
             alterações antes de sair.
           </p>
         )}
-        <div key={url}>
+        <div key={revision}>
           {path === "/" ? (
             <Home s={s} />
           ) : path === "/cidades" ? (
@@ -525,7 +529,7 @@ export default function App() {
       <footer className="wrap">
         Guia independente da Região dos Lagos · Beta{" "}
         <a href="/cidades/saquarema">Crédito da capa</a>{" "}
-        <a href="/cidades">Cidades</a>
+        <a href="/cidades">Cidades</a> <a href="/agenda">Agenda</a>
       </footer>
     </>
   );

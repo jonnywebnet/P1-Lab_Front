@@ -204,5 +204,29 @@
       "https://www.turismo.rj.gov.br/cidades/cabo-frio/"
     ],
     "verifiedAt": "2026-12-16"
+  },
+  {
+    "id": "cabo-frio/terminal-rodoviario",
+    "name": "Terminal Rodoviário Alexis Novellino",
+    "category": "s",
+    "summary": "Referência de chegada de ônibus ao Centro. Confira a conexão até sua hospedagem.",
+    "sources": [
+      "https://www.autoviacao1001.com.br/passagem-de-onibus-cabo-frio"
+    ],
+    "verifiedAt": "2026-12-16",
+    "area": "Centro",
+    "address": "Avenida Júlia Kubitschek, s/n"
+  },
+  {
+    "id": "cabo-frio/arcos-do-canal",
+    "name": "Arcos do Canal",
+    "category": "g",
+    "summary": "Restaurante para incluir na caminhada pelo bairro da Passagem. Consulte o menu no canal da casa.",
+    "sources": [
+      "https://linktr.ee/participacoespassagem"
+    ],
+    "verifiedAt": "2026-12-16",
+    "area": "Passagem",
+    "address": "Rua Constantino Menelau, 76"
   }
 ]
