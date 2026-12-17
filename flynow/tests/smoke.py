@@ -45,6 +45,7 @@ with sync_playwright() as w:
                 assert a.get_attribute("href") in ["/cidades/" + p["id"] for p in places]
             for label, codes in [("Turismo","pcne"),("Restaurantes","g"),("Hospedagem","h")]:
                 page.locator(".topics").get_by_text(label,exact=True).click()
+                expect(page.locator(".topics [aria-current]")).to_have_text(label)
                 allowed = ["/cidades/" + p["id"] for p in places
                            if p["id"].startswith(c["id"] + "/") and p["category"] in codes]
                 links = page.locator(".card h3 a").evaluate_all(
@@ -55,6 +56,15 @@ with sync_playwright() as w:
         print("OK", width, flush=True)
 
     page.set_viewport_size({"width": 360, "height": 800})
+    go("/")
+    page.locator(".cities a").first.click()
+    expect(page.locator(".feature h1")).to_have_text("Saquarema")
+    expect(page.locator(".dock")).to_be_in_viewport()
+    page.locator(".postcards a").first.click()
+    expect(page.locator(".card.p").first).to_be_visible()
+    assert not page.locator(".card:not(.p)").count()
+    page.go_back()
+    expect(page.locator(".feature")).to_be_visible()
     page.emulate_media(reduced_motion="reduce")
     go("/cidades/saquarema")
     expect(page.get_by_label("Reproduzir")).to_be_visible()
