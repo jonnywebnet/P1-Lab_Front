@@ -155,6 +155,11 @@ export function Story({ city: c, s }: { city: City; s: Store }) {
             <div
               key={item.href}
               aria-hidden={true}
+              style={
+                i === 0 && index % count === 0 && c.cover
+                  ? { viewTransitionName: "city-" + c.id }
+                  : undefined
+              }
               className={"frame " + (i === index % count ? "shown" : "")}
             >
               <Scene
@@ -198,6 +203,7 @@ export function Story({ city: c, s }: { city: City; s: Store }) {
               <ChevronLeft />
             </button>
             <span
+              role="img"
               className="dots"
               aria-label={`Destaque ${(index % count) + 1} de ${count}`}
             >

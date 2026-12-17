@@ -1,3 +1,4 @@
+import { flushSync } from "react-dom";
 import Mast, { Scene } from "./Mast";
 import { Story, Topics } from "./Journey";
 import { chapters, sectionFor } from "./chapters";
@@ -82,6 +83,7 @@ function Cover({ c, priority = false }: { c: City; priority?: boolean }) {
   return !bad ? (
     <img
       className="photo"
+      style={{ viewTransitionName: "city-" + c.id }}
       width="900"
       height="530"
       loading={priority ? "eager" : "lazy"}
@@ -586,8 +588,35 @@ export default function App() {
     revision: 0,
   });
   useEffect(() => {
-    const back = () =>
-      navigate((prev) => ({ url: location.href, revision: prev.revision + 1 }));
+    const renderRoute = (resetScroll: boolean) => {
+      const update = () =>
+        navigate((prev) => ({
+          url: location.href,
+          revision: prev.revision + 1,
+        }));
+      const cityChange =
+        (!location.search && getCity(location.pathname.slice(9))) ||
+        (["/", "/cidades", "/explorar"].includes(location.pathname) &&
+          document.querySelector(".destination"));
+      if (
+        cityChange &&
+        document.startViewTransition &&
+        !matchMedia("(prefers-reduced-motion: reduce)").matches
+      ) {
+        document.startViewTransition(() => {
+          flushSync(update);
+          if (resetScroll) window.scrollTo(0, 0);
+        });
+      } else {
+        update();
+        if (resetScroll) window.scrollTo(0, 0);
+      }
+    };
+    const back = () => renderRoute(false);
+    const header = document.querySelector("header")!;
+    const tint = () => header.classList.toggle("scrolled", scrollY > 36);
+    tint();
+    window.addEventListener("scroll", tint, { passive: true });
     function click(e: MouseEvent) {
       const a = e.target instanceof Element ? e.target.closest("a") : null;
       if (
@@ -606,12 +635,12 @@ export default function App() {
         return;
       e.preventDefault();
       history.pushState({ from: true }, "", a.href);
-      back();
-      window.scrollTo(0, 0);
+      renderRoute(true);
     }
     window.addEventListener("popstate", back);
     document.addEventListener("click", click);
     return () => {
+      window.removeEventListener("scroll", tint);
       window.removeEventListener("popstate", back);
       document.removeEventListener("click", click);
     };
@@ -634,29 +663,55 @@ export default function App() {
   return (
     <>
       <header>
-        <nav>
+        <nav aria-label="Principal">
           <a className="logo" href="/">
             <Send fill="currentColor" />
             {brand.wordmark}
           </a>
-          <a
-            href="/explorar"
-            className={["/", "/explorar"].includes(path) ? "active" : ""}
-          >
-            <Compass />
-            Explorar
+          <a className="switchCity" href="/cidades">
+            <MapPin />
+            Cidades
           </a>
-          <a
-            href="/favoritos"
-            aria-current={path === "/favoritos" ? "page" : undefined}
-          >
-            <Heart />
-            Favoritos{s.favorites.length > 0 ? " · " + s.favorites.length : ""}
-          </a>
-          <a className="blue" href="/roteiro">
-            <CalendarDays />
-            Minhas viagens
-          </a>
+          <div className="dock">
+            <a
+              href="/explorar"
+              className={
+                ["/", "/explorar", "/cidades"].includes(path) || id
+                  ? "active"
+                  : ""
+              }
+            >
+              <Compass />
+              Explorar
+            </a>
+            <a
+              href={
+                city || place
+                  ? "/mapa?cidade=" + (city || cityOf(place!)).id
+                  : "/mapa"
+              }
+              aria-current={path === "/mapa" ? "page" : undefined}
+            >
+              <MapIcon />
+              Mapa
+            </a>
+            <a
+              href="/favoritos"
+              aria-current={path === "/favoritos" ? "page" : undefined}
+            >
+              <Heart />
+              Favoritos
+              {s.favorites.length > 0 ? " · " + s.favorites.length : ""}
+            </a>
+            <a
+              className="blue"
+              aria-current={path === "/roteiro" ? "page" : undefined}
+              href="/roteiro"
+            >
+              <CalendarDays />
+              Minhas viagens
+            </a>
+          </div>
         </nav>
       </header>
       <main className={path === "/" ? "home" : "wrap inner"} tabIndex={-1}>

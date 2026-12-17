@@ -46,3 +46,9 @@ A página /cidades/saquarema abre a história da cidade. Os atalhos usam ?tema=t
 Journey.tsx usa os textos de chapters.ts e duas referências por nome de lugar. Para cada cidade, inclua o título de abertura e dois conjuntos de subtítulo, parágrafo e nome exato da ficha local. O teste smoke verifica esses vínculos. A agenda usa somente eventos programados e não encerrados do catálogo. O carrossel avança em oito segundos, aceita gesto horizontal, pausa e setas. Movimento reduzido inicia com rotação desligada.
 
 As capas documentais usam os créditos de cities.json. Os 25 WebP em public/temas são ilustrações geradas por IA. Aparecem identificadas e podem se repetir. Não comprovam cardápio, comodidades ou paisagem específica. O componente Mast.tsx centraliza essa identificação. A seleção por tema está em App.tsx. Substitua por fotos locais apenas com autorização e crédito documentados.
+
+## Apresentação editorial
+
+A folha src/coast.css complementa journey.css. A cor secundária é definida por data-city. A capa mantém a foto do catálogo e os identificadores das ilustrações. Os cartões de experiências abrem os filtros existentes de praias, restaurantes e cultura. O desenho costeiro do rodapé está no SVG local public/coast.svg.
+
+Até 760 px, a navegação principal fica na base da tela. O cabeçalho sobre a capa ganha fundo branco após rolagem. A transição entre a grade e a capa usa View Transitions quando disponível. Efeitos ligados à rolagem dependem do suporte a animation-timeline. Sem essas APIs, as páginas continuam acessíveis. A preferência de movimento reduzido desliga transições e animações. Ao alterar estilos, confira a grade, a capa, os atalhos, a rolagem horizontal das experiências e o retorno pelo navegador.

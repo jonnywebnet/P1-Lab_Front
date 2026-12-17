@@ -305,3 +305,199 @@ footer.wrap:before {
     background-position: right;
   }
 }
+html {
+  scroll-padding: 86px 0 20px;
+}
+header {
+  position: sticky;
+  top: 0;
+  background: white;
+  z-index: 1100;
+  transition:
+    background 0.25s,
+    box-shadow 0.25s;
+}
+header.scrolled {
+  box-shadow: 0 3px 20px #13234a13;
+}
+body:has(.destination) header:not(.scrolled) {
+  background: linear-gradient(#051733b8, transparent);
+  color: white;
+}
+body:has(.destination)
+  header:not(.scrolled)
+  :is(.logo, .logo svg, .switchCity) {
+  color: white;
+}
+body:has(.destination) header:not(.scrolled) .dock a:not(.blue) {
+  color: white;
+}
+body:has(.destination) header:not(.scrolled) nav a:not(.logo, .blue):hover {
+  background: #0a2848aa;
+}
+body:has(.destination) main:not(:has([role="alert"])) {
+  margin-top: -82px;
+}
+nav .switchCity {
+  display: none;
+}
+.dock {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.dock a[aria-current] svg,
+.dock a.active svg {
+  fill: currentColor;
+  fill-opacity: 0.18;
+}
+.dock a {
+  white-space: nowrap;
+}
+.mast:has(+ .topics),
+.detail .mast {
+  border-radius: 16px;
+}
+.inner:has([href*="tema=restaurantes"][aria-current]) .mast .scene:after {
+  background: linear-gradient(80deg, #301704ed, transparent);
+}
+.inner:has([href*="tema=hospedagem"][aria-current]) .mast h1 {
+  font-family: Georgia, serif;
+  font-weight: 500;
+}
+.inner:has([href*="tema=hospedagem"][aria-current]) .card {
+  background: #fffdf9;
+}
+.cards:has(.b:only-child),
+.card.b {
+  background: #10213b;
+  color: white;
+}
+.card.b :is(p, small, .row a) {
+  color: #ffe6bd;
+}
+.card.b h3 a {
+  color: white;
+}
+.card,
+.cities article {
+  transition: box-shadow 0.25s;
+}
+.card:hover,
+.cities article:hover {
+  box-shadow: 0 10px 25px #11305d21;
+}
+@media (max-width: 760px) {
+  html {
+    scroll-padding: 70px 0 106px;
+  }
+  body {
+    padding-bottom: calc(92px + env(safe-area-inset-bottom));
+  }
+  header nav {
+    height: 64px;
+    display: flex;
+    gap: 0;
+    padding: 0;
+  }
+  body:has(.destination) main:not(:has([role="alert"])) {
+    margin-top: -64px;
+  }
+  nav .switchCity {
+    display: flex;
+  }
+  nav .dock {
+    position: fixed;
+    bottom: calc(10px + env(safe-area-inset-bottom));
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(95%, 460px);
+    border: 1px solid #e1e9f2;
+    background: white;
+    box-shadow: 0 6px 32px #12294530;
+    border-radius: 22px;
+    padding: 6px;
+    gap: 0;
+    display: grid;
+    grid-template-columns: 1fr 0.78fr 1.2fr 1.28fr;
+    color: #273955;
+  }
+  nav .dock a:not(.logo),
+  body:has(.destination) header:not(.scrolled) nav .dock a:not(.logo) {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-size: clamp(10px, 2.8vw, 12px);
+    background: white;
+    border-radius: 17px;
+    color: #334766;
+    padding: 6px 0;
+    grid-area: auto;
+    justify-self: stretch;
+  }
+  nav .dock a:is(.active, [aria-current]):not(.logo),
+  body:has(.destination) header:not(.scrolled) nav .dock a.active:not(.logo) {
+    color: #144fd4;
+    background: #ecf4ff;
+  }
+  .dock svg {
+    width: 22px;
+    height: 22px;
+  }
+  .dock a:active svg {
+    transform: scale(0.9);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-group(*) {
+    animation-duration: 0.38s;
+    animation-timing-function: cubic-bezier(0.2, 0.75, 0.2, 1);
+  }
+  ::view-transition-group(root) {
+    animation-duration: 0.2s;
+  }
+  :is(button, .btn, .topics a):active {
+    transform: scale(0.97);
+  }
+  .dock svg {
+    transition: transform 0.16s;
+  }
+  @supports (animation-timeline: view()) {
+    .journal,
+    .experiences,
+    .nextCity {
+      animation: lift linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 30%;
+    }
+    @keyframes lift {
+      from {
+        transform: translateY(16px);
+      }
+      to {
+        transform: none;
+      }
+    }
+    .frame .scene {
+      animation: tide linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+    @keyframes tide {
+      to {
+        transform: translateY(8%);
+      }
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *:before,
+  *:after {
+    transition: none !important;
+    animation: none !important;
+  }
+  .postcards a:hover img {
+    transform: none;
+  }
+}
