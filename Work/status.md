@@ -10,3 +10,4 @@
 6c. Código aprovado em 146c610. PR #1 aberto sem conflito na base ca00186. Manual, relatório, limitação de cobertura e evidências registrados. Conferir resultado do PR e deploy. Próxima rodada editorial em pesquisa/pendencias.md.
 7. Restauração na fix/restore-flynow-visual a partir da main 8f65e99. Recuperada ilustração de ca00186, grade, cabeçalho, busca e paleta. Preservadas as páginas, atalhos e dados da beta. Comparação Chromium em 360 e 1280 px, lint e build aprovados. Segue registro da regressão e integração.
 7b. Visual 67423b3. Teste da busca, ilustração, retorno à home, Minhas viagens e fallback de foto atualizado. Testes de 143 fichas e cinco larguras aprovados. Próxima rodada editorial preservada.
+8a. feat/city-stories sobre main 980e43c. Sete histórias, carrossel, agenda e temas locais com ilustrações WebP identificadas. Lint, build e navegação para Turismo nas sete cidades a 360 px passaram. Seguem fichas, filtros, testes e documentação.

@@ -1,3 +1,5 @@
+import { Story, Topics, Scene } from "./Journey";
+import { chapters } from "./chapters";
 import { Community, Agenda, Services } from "./Community";
 import { useEffect, useState } from "react";
 import {
@@ -75,7 +77,8 @@ function Links({ home = false }: { home?: boolean }) {
 }
 function Cover({ c, priority = false }: { c: City; priority?: boolean }) {
   const [bad, set] = useState(false);
-  return c.cover && !bad ? (
+  if (!c.cover) return <Scene city={c} />;
+  return !bad ? (
     <img
       className="photo"
       width="900"
@@ -231,37 +234,6 @@ function Card({ p, s }: { p: Place; s: Store }) {
     </article>
   );
 }
-function Intro({ city: c, s }: { city: City; s: Store }) {
-  return (
-    <section className="intro">
-      <Cover c={c} priority />
-      <div>
-        <div className="row">
-          <h1>{c.name}</h1>
-          <Like id={c.id} name={c.name} s={s} />
-        </div>
-        <p>{c.summary}</p>
-        <div className="row">
-          <a href={route(c)}>Como chegar ↗</a>
-          <a href={"/mapa?cidade=" + c.id}>Mapa</a>
-          <a href={c.source}>Turismo RJ ↗</a>
-        </div>
-        {c.cover && (
-          <p className="credits">
-            Foto recortada · <a href={c.cover.source}>{c.cover.author}</a> ·{" "}
-            <a
-              href={
-                "https://creativecommons.org/licenses/" + c.cover.license + "/"
-              }
-            >
-              CC {c.cover.license.toUpperCase()}
-            </a>
-          </p>
-        )}
-      </div>
-    </section>
-  );
-}
 function Browse({
   city,
   s,
@@ -277,8 +249,13 @@ function Browse({
   const q = params.get("q") || "",
     cat = params.get("categoria") || "",
     where = city?.id || params.get("cidade") || "";
+  const theme = city
+    ? chapters.find((t) => t.key === params.get("tema"))
+    : undefined;
+  if (city && !theme && !cat && !q) return <Story city={city} s={s} />;
   const update = (key = "", value = "") => {
     const next = new URLSearchParams(key ? params : undefined);
+    if (theme) next.set("tema", theme.key);
     if (value) next.set(key, value);
     else next.delete(key);
     if (key !== "limite") next.delete("limite");
@@ -290,7 +267,9 @@ function Browse({
     set(next);
   };
   const items = searchPlaces(q, where, cat).filter(
-    (p) => !fav || s.favorites.includes(p.id),
+    (p) =>
+      (!fav || s.favorites.includes(p.id)) &&
+      (!theme || theme.codes.includes(p.category)),
   );
   const saved = cities.filter(
     (c) =>
@@ -304,101 +283,119 @@ function Browse({
     <>
       {city ? (
         <>
-          <Intro city={city} s={s} />
-          <Services city={city} />
+          <div className="trail">
+            <a href={"/cidades/" + city.id}>‹ {city.name}</a> /{" "}
+            {theme?.title || "Busca"}
+          </div>
+          <div className="mast">
+            <Scene picture={theme?.picture} />
+            <h1>
+              {theme?.title || "Busca"} em {city.name}
+            </h1>
+          </div>
+          <Topics city={city} active={theme?.key} />
+          {theme?.key === "servicos" && <Services city={city} />}
         </>
       ) : (
         <h1>
           {map ? "Mapa da região" : fav ? "Favoritos" : "Explorar a região"}
         </h1>
       )}
-      {fav && (
+      {theme?.key === "agenda" ? (
+        <Agenda city={city} />
+      ) : (
         <>
-          <p>Seus favoritos ficam apenas neste navegador.</p>
-          <Cities subset={saved} s={s} />
-        </>
-      )}
-      <div className="filters">
-        <label>
-          Buscar
-          <input
-            type="search"
-            placeholder="Nome, bairro, assunto…"
-            value={q}
-            onChange={(e) => update("q", e.target.value)}
-          />
-        </label>
-        {!city && (
-          <label>
-            Cidade
-            <select
-              value={where}
-              onChange={(e) => update("cidade", e.target.value)}
-            >
-              <option value="">Todas as cidades</option>
-              {cities.map((c) => (
-                <option key={c.id} value={c.id}>
-                  {c.name}
-                </option>
-              ))}
-            </select>
-          </label>
-        )}
-        <label>
-          Interesse
-          <select
-            value={cat}
-            onChange={(e) => update("categoria", e.target.value)}
-          >
-            <option value="">Todas as categorias</option>
-            {Object.entries(categories).map(([k, v]) => (
-              <option key={k} value={k}>
-                {v}
-              </option>
+          {fav && (
+            <>
+              <p>Seus favoritos ficam apenas neste navegador.</p>
+              <Cities subset={saved} s={s} />
+            </>
+          )}
+          <div className="filters">
+            <label>
+              Buscar
+              <input
+                type="search"
+                placeholder="Nome, bairro, assunto…"
+                value={q}
+                onChange={(e) => update("q", e.target.value)}
+              />
+            </label>
+            {!city && (
+              <label>
+                Cidade
+                <select
+                  value={where}
+                  onChange={(e) => update("cidade", e.target.value)}
+                >
+                  <option value="">Todas as cidades</option>
+                  {cities.map((c) => (
+                    <option key={c.id} value={c.id}>
+                      {c.name}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            )}
+            <label>
+              Interesse
+              <select
+                value={cat}
+                onChange={(e) => update("categoria", e.target.value)}
+              >
+                <option value="">Todas as categorias</option>
+                {Object.entries(categories)
+                  .filter(([k]) => !theme || theme.codes.includes(k))
+                  .map(([k, v]) => (
+                    <option key={k} value={k}>
+                      {v}
+                    </option>
+                  ))}
+              </select>
+            </label>
+            <button className="plain" onClick={() => update()}>
+              Limpar filtros
+            </button>
+          </div>
+          {map && <MapView places={items} />}
+          <div className="row">
+            <h2 aria-live="polite">
+              {items.length === 1 ? "1 local" : items.length + " locais"}
+            </h2>
+            {!map && !fav && (
+              <a
+                href={
+                  "/mapa?" +
+                  new URLSearchParams({ cidade: where, categoria: cat, q })
+                }
+              >
+                <MapIcon />
+                Ver mapa
+              </a>
+            )}
+          </div>
+          {!items.length && (
+            <p>
+              {fav
+                ? "Nenhum local salvo com esses filtros."
+                : "Ainda não há fichas para esta seleção."}{" "}
+              <a href="/explorar">Explorar tudo</a>
+            </p>
+          )}
+          <div className="cards">
+            {items.slice(0, limit).map((p) => (
+              <Card p={p} s={s} key={p.id} />
             ))}
-          </select>
-        </label>
-        <button className="plain" onClick={() => update()}>
-          Limpar filtros
-        </button>
-      </div>
-      {map && <MapView places={items} />}
-      <div className="row">
-        <h2 aria-live="polite">
-          {items.length === 1 ? "1 local" : items.length + " locais"}
-        </h2>
-        {!map && !fav && (
-          <a
-            href={
-              "/mapa?" +
-              new URLSearchParams({ cidade: where, categoria: cat, q })
-            }
-          >
-            <MapIcon />
-            Ver mapa
-          </a>
-        )}
-      </div>
-      {!items.length && (
-        <p>
-          {fav
-            ? "Nenhum local salvo com esses filtros."
-            : "Ainda não há fichas para esta seleção."}{" "}
-          <a href="/explorar">Explorar tudo</a>
-        </p>
-      )}
-      <div className="cards">
-        {items.slice(0, limit).map((p) => (
-          <Card p={p} s={s} key={p.id} />
-        ))}
-      </div>
-      {items.length > limit && (
-        <button
-          className="more"
-          onClick={() => update("limite", String(limit + 12))}
-        >
-          Mostrar mais locais
-        </button>
+          </div>
+          {items.length > limit && (
+            <button
+              className="more"
+              onClick={() => update("limite", String(limit + 12))}
+            >
+              Mostrar mais locais
+            </button>
+          )}
+        </>
       )}
     </>
   );
@@ -537,7 +534,7 @@ export default function App() {
         </nav>
       </header>
       <main className={path === "/" ? "home" : "wrap inner"} tabIndex={-1}>
-        {path !== "/" && <Links />}
+        {path !== "/" && !city && !place && <Links />}
         {s.warning && (
           <p role="alert">
             Não foi possível ler ou salvar os dados locais. Exporte suas

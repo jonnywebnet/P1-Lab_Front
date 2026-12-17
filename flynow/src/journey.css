@@ -1,0 +1,247 @@
+.scene {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1.78;
+  background: #1b506b;
+}
+.scene img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.scene span {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  font-size: 11px;
+  color: white;
+  background: #071832b8;
+  border-radius: 8px;
+  padding: 5px 9px;
+  z-index: 1;
+}
+.trail,
+.turn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  min-height: 48px;
+  margin-bottom: 10px;
+}
+.trail button {
+  margin-left: auto;
+}
+.feature,
+.mast,
+.nextCity {
+  display: flex;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 26px;
+  background: #123148;
+  color: white;
+  flex-direction: column;
+  justify-content: end;
+  padding: clamp(22px, 4vw, 62px);
+  min-height: clamp(420px, 38vw, 535px);
+}
+.frame,
+.mast > .scene,
+.nextCity > .scene,
+.feature:before,
+.mast:before,
+.nextCity:before {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+.frame .scene,
+.mast > .scene,
+.nextCity > .scene {
+  height: 100%;
+  width: 100%;
+  aspect-ratio: auto;
+}
+.frame {
+  opacity: 0;
+  transition: opacity 0.65s;
+}
+.frame.shown {
+  opacity: 1;
+}
+.feature:before,
+.mast:before,
+.nextCity:before {
+  content: "";
+  background:
+    linear-gradient(90deg, #06182fbf, transparent 90%),
+    linear-gradient(0deg, #021529cc, transparent 90%);
+  z-index: -1;
+}
+.feature h1,
+.mast h1 {
+  margin: 0;
+  letter-spacing: -0.045em;
+  line-height: 1.07;
+  font-size: clamp(36px, 6vw, 84px);
+}
+.caption h2 {
+  margin: 14px 0 0;
+  font-size: clamp(20px, 2.3vw, 31px);
+  color: white;
+}
+.caption p {
+  color: white;
+  max-width: 46ch;
+  margin: 10px 0 22px;
+  line-height: 1.55;
+}
+.turn {
+  position: absolute;
+  bottom: 30px;
+  right: 4%;
+  margin: 0;
+}
+.turn button.plain {
+  background: #06152999;
+  color: white;
+  border: 1px solid #ffffff82;
+  padding: 12px;
+  border-radius: 50%;
+  min-width: 44px;
+}
+.topics {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+  margin: 18px 0 36px;
+}
+.topics a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  background: #eef5ff;
+  border-radius: 15px;
+  font-size: 14px;
+  min-height: 88px;
+  color: #142e54;
+}
+.topics svg {
+  width: 24px;
+  height: 24px;
+  color: var(--blue);
+}
+.topics a:is(:hover, [aria-current]) {
+  background: var(--blue);
+  color: white;
+}
+.topics a:is(:hover, [aria-current]) svg {
+  color: white;
+}
+.journal {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 54px 7%;
+  align-items: center;
+  margin: 60px auto;
+  max-width: 1000px;
+}
+.journal .scene {
+  border-radius: 22px;
+  aspect-ratio: 1.35;
+}
+.journal small {
+  color: #164dcb;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+}
+.journal h2 {
+  font-size: clamp(26px, 3vw, 40px);
+  letter-spacing: -0.04em;
+  margin: 10px 0;
+}
+.journal p {
+  font:
+    1.25rem/1.58 Georgia,
+    serif;
+  color: #314460;
+}
+.credit {
+  padding: 15px 0;
+  border-top: 1px solid #dee6ef;
+  font-size: 14px;
+}
+.mast,
+.nextCity {
+  min-height: 195px;
+  margin: 16px 0;
+}
+.mast h1 {
+  font-size: clamp(29px, 4vw, 54px);
+}
+.nextCity strong {
+  font-size: 24px;
+}
+@media (max-width: 760px) {
+  .topics {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .topics a {
+    font-size: clamp(10px, 3vw, 14px);
+    min-height: 72px;
+  }
+  .feature {
+    min-height: 432px;
+    padding-bottom: 82px;
+  }
+  .turn {
+    bottom: 16px;
+    left: 20px;
+  }
+  .caption p {
+    font-size: 14px;
+  }
+  .journal {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    margin: 30px auto;
+  }
+  .journal .scene:last-child {
+    grid-row: 3;
+    margin-top: 22px;
+  }
+  .journal .scene {
+    aspect-ratio: 1.65;
+  }
+  .feature:before {
+    background: linear-gradient(0deg, #031428fa, #031428a8 65%, transparent);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .caption,
+  .journal {
+    animation: arrive 0.45s ease-out;
+  }
+  .frame img {
+    transition: transform 9s;
+  }
+  .shown img {
+    transform: scale(1.055);
+  }
+  @keyframes arrive {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .frame {
+    transition: none;
+  }
+}

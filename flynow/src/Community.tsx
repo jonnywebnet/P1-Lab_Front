@@ -53,22 +53,19 @@ export function Agenda({ city }: { city?: City }) {
           </p>
           {e.start.split("-").reverse().join("/")} a{" "}
           {e.end.split("-").reverse().join("/")} ·{" "}
-          <a href={e.source}>Confirmar programação ↗</a>
+          <a href={"/cidades/" + e.city}>Conhecer {getCity(e.city)?.name}</a>
+          <details>
+            <summary>Fonte do evento</summary>
+            <a target="_blank" rel="noreferrer" href={e.source}>
+              Programação oficial ↗
+            </a>
+          </details>
         </article>
       ))}
       {!events.length && (
         <p>Não há eventos confirmados no guia para esta seleção.</p>
       )}
-      <div className="row">
-        <a href="https://www.turismo.rj.gov.br/agenda/">
-          Agenda oficial do estado ↗
-        </a>
-        {(!where || where === "saquarema") && (
-          <a href="https://apaixonese.saquarema.rj.gov.br/eventos">
-            Eventos de Saquarema ↗
-          </a>
-        )}
-      </div>
+      {city && <a href="/agenda">Ver agenda regional →</a>}
     </section>
   );
 }
@@ -89,7 +86,11 @@ export function Services({ city }: { city: City }) {
             </p>
           ))}
         {city.id === "arraial-do-cabo" && (
-          <a href="https://www.autoviacao1001.com.br/passagem-de-onibus-arraial-do-cabo">
+          <a
+            target="_blank"
+            rel="noreferrer"
+            href="https://www.autoviacao1001.com.br/passagem-de-onibus-arraial-do-cabo"
+          >
             Ônibus para Arraial do Cabo ↗
           </a>
         )}
@@ -113,12 +114,34 @@ export function Services({ city }: { city: City }) {
           verifique os pedágios.
         </p>
         <div className="row">
-          <a href="https://www.autoviacao1001.com.br/">Ônibus rodoviários ↗</a>
-          <a href="https://www.salineira.com.br/linhas-e-horarios">
+          <a
+            target="_blank"
+            rel="noreferrer"
+            href="https://www.autoviacao1001.com.br/"
+          >
+            Ônibus rodoviários ↗
+          </a>
+          <a
+            target="_blank"
+            rel="noreferrer"
+            href="https://www.salineira.com.br/linhas-e-horarios"
+          >
             Linhas regionais ↗
           </a>
-          <a href="https://rodovias.motiva.com.br/vialagos/">ViaLagos ↗</a>
-          <a href="https://tempo.inmet.gov.br/">Previsão no INMET ↗</a>
+          <a
+            target="_blank"
+            rel="noreferrer"
+            href="https://rodovias.motiva.com.br/vialagos/"
+          >
+            ViaLagos ↗
+          </a>
+          <a
+            target="_blank"
+            rel="noreferrer"
+            href="https://tempo.inmet.gov.br/"
+          >
+            Previsão no INMET ↗
+          </a>
         </div>
         {city.id === "saquarema" && (
           <p>
@@ -128,16 +151,16 @@ export function Services({ city }: { city: City }) {
               atendimento ao turista
             </a>
             . Veja também o{" "}
-            <a href="https://apaixonese.saquarema.rj.gov.br/">
+            <a
+              target="_blank"
+              rel="noreferrer"
+              href="https://apaixonese.saquarema.rj.gov.br/"
+            >
               portal municipal ↗
             </a>
             .
           </p>
         )}
-      </details>
-      <details className="panel">
-        <summary>Eventos em {city.name}</summary>
-        <Agenda city={city} />
       </details>
     </>
   );
