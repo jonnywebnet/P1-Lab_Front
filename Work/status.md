@@ -3,3 +3,4 @@
 2a. Base 33bdd44. Piloto com 40 IDs únicos, 9 categorias. Continuar inventário regional.
 2b. Piloto f229a1d. Sete inventários gerados com unicidade por arquivo e créditos verificados. Próximo passo é validar relacionamentos e estruturar serviço.
 3. Inventários 0f8d9ec. Contrato, serviços e validação pré-build. Django manage.py test passou (1 teste em banco temporário destruído). Natal de Luz confirmado para 01–31/12/2026 no detalhe municipal. Integrar interface em seguida.
+4. Estrutura 8c36114. Rotas, busca, mapa sob demanda, favoritos e roteiro integrados. Lint e build OK. Validar navegador após instalar binário funcional, integrar colaboração e agenda.
