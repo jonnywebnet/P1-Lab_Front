@@ -201,20 +201,44 @@ function Home({ s }: { s: Store }) {
     </>
   );
 }
-function pictureFor(p: Place) {
-  const images: Record<string, number> = {
-    p: /lagoa|laguna/i.test(p.name) ? 5 : 0,
-    c: 6,
-    e: 3,
-    n: 5,
-    g: 1,
-    h: 2,
-    l: 8,
-    b: 4,
-    s: 7,
-  };
-  return images[p.category];
+// Stable visual order per city, independent of filters or pagination.
+const illustrations = new Map<string, number>();
+for (const city of cities) {
+  const counters: Record<string, number> = {};
+  for (const p of searchPlaces("", city.id)) {
+    const subject = normalize(p.name + " " + p.summary);
+    const options: Record<string, number[]> = {
+      p: /lagoa|laguna/.test(subject) ? [5, 20] : [0, 17, 18, 19],
+      h: [21, 22, 23, 24],
+      c: [6],
+      n: [5, 20],
+      e: [3, 17],
+      g: [15],
+      l: [8],
+      b: [4],
+      s: [7],
+    };
+    const dishes: [RegExp, number][] = [
+      [/pizza/, 9],
+      [/massa|italiana/, 10],
+      [/sushi|japonesa/, 11],
+      [/mineir|brasileira/, 12],
+      [/peixe|bacalhau/, 13],
+      [/frutos do mar/, 1],
+      [/sorvet|cafeteria/, 14],
+      [/petisco/, 16],
+    ];
+    const picks = options[p.category] ?? [7];
+    const index = counters[p.category] ?? 0;
+    const dish =
+      p.category === "g"
+        ? dishes.find(([pattern]) => pattern.test(subject))?.[1]
+        : undefined;
+    illustrations.set(p.id, dish ?? picks[index % picks.length]);
+    counters[p.category] = index + 1;
+  }
 }
+const pictureFor = (p: Place) => illustrations.get(p.id) ?? 7;
 function Card({ p, s }: { p: Place; s: Store }) {
   const Icon = icons[p.category] || Info,
     c = cityOf(p);
@@ -264,11 +288,11 @@ function Browse({
   map: boolean;
   fav: boolean;
 }) {
-  const [expanded, expand] = useState(false);
   const [params, set] = useState(() => new URLSearchParams(location.search));
   const q = params.get("q") || "",
     cat = params.get("categoria") || "",
     where = city?.id || params.get("cidade") || "";
+  const [expanded, expand] = useState(Boolean(q || cat));
   const theme =
     city || map
       ? chapters.find(
