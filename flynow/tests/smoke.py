@@ -35,15 +35,53 @@ with sync_playwright() as w:
             go("/cidades/" + c["id"])
             page.reload()
             expect(page.locator("h1")).to_have_text(c["name"])
-            for a in page.locator(".card h3 a").all():
-                assert a.get_attribute("href").startswith("/cidades/" + c["id"] + "/")
+            expect(page.locator(".feature")).to_be_visible()
+            expect(page.locator(".card")).to_have_count(0)
+            expect(page.locator(".journal a")).to_have_count(2)
+            expect(page.locator("main a[href^='http']:visible")).to_have_count(0)
+            assert page.locator(".feature img").evaluate_all(
+                "(imgs) => imgs.every(img => img.naturalWidth > 0)")
+            for a in page.locator(".journal a").all():
+                assert a.get_attribute("href") in ["/cidades/" + p["id"] for p in places]
+            for label, codes in [("Turismo","pcne"),("Restaurantes","g"),("Hospedagem","h")]:
+                page.locator(".topics").get_by_text(label,exact=True).click()
+                allowed = ["/cidades/" + p["id"] for p in places
+                           if p["id"].startswith(c["id"] + "/") and p["category"] in codes]
+                links = page.locator(".card h3 a").evaluate_all(
+                    "(links) => links.map(a => a.getAttribute('href'))")
+                assert links and len(links)==min(12, len(allowed)) and set(links)<=set(allowed)
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                expect(page.locator("main a[href^='http']:visible")).to_have_count(0)
         print("OK", width, flush=True)
 
     page.set_viewport_size({"width": 360, "height": 800})
+    page.emulate_media(reduced_motion="reduce")
+    go("/cidades/saquarema")
+    expect(page.get_by_label("Reproduzir")).to_be_visible()
+    original = page.locator(".caption").inner_text()
+    page.get_by_label("Próximo destaque").click()
+    assert page.locator(".caption").inner_text() != original
+    page.get_by_label("Destaque anterior").click()
+    assert page.locator(".caption").inner_text() == original
+    click("Turismo")
+    click("Buscar e filtrar")
+    page.get_by_role("searchbox").fill("Mario Lago")
+    click("Ver detalhes")
+    click("← Voltar")
+    expect(page.locator(".card")).to_have_count(1)
+    expect(page.get_by_role("searchbox")).to_have_value("Mario Lago")
+    click("Limpar filtros")
+    expect(page.locator(".topics a[aria-current]")).to_have_text("Turismo")
+    click("Restaurantes")
+    click("Vida noturna →")
+    expect(page.locator(".card.b")).to_have_count(2)
+    page.emulate_media(reduced_motion="no-preference")
     for p in places:
         go("/cidades/" + p["id"])
         expect(page.locator("h1")).to_have_text(p["name"])
         assert p["name"] in unquote(page.locator("a.btn").get_attribute("href"))
+        expect(page.locator(".detail a[href^='http']:visible")).to_have_count(0)
+        expect(page.locator(".detail .scene img")).to_be_visible()
         assert page.locator(".detail p a").count() >= len(p["sources"])
     print("Fichas", len(places), flush=True)
 
@@ -114,6 +152,9 @@ with sync_playwright() as w:
     page.locator(".leaflet-popup a[href^='/cidades/']").click()
     expect(page.locator(".detail")).to_be_visible()
     page.clock.set_fixed_time("2027-01-02T12:00:00Z")
+    go("/cidades/saquarema")
+    page.get_by_label("Próximo destaque").click()
+    assert "Natal de Luz" not in page.locator(".caption").inner_text()
     go("/agenda")
     assert "Natal de Luz" not in page.locator("main").inner_text()
     page.evaluate("localStorage.setItem('flynow-v2','{')")
