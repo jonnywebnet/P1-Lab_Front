@@ -1,3 +1,4 @@
+import { Community, Agenda, Services } from "./Community";
 import { useEffect, useState } from "react";
 import {
   Search,
@@ -101,7 +102,23 @@ function Home({ s }: { s: Store }) {
             Da primeira praia ao último passeio, monte seu roteiro por sete
             cidades.
           </p>
-          <form className="search" action="/explorar">
+          <form
+            className="search"
+            action="/explorar"
+            onSubmit={(e) => {
+              e.preventDefault();
+              history.pushState(
+                { from: true },
+                "",
+                "/explorar?q=" +
+                  encodeURIComponent(
+                    String(new FormData(e.currentTarget).get("q")),
+                  ),
+              );
+              window.dispatchEvent(new PopStateEvent("popstate"));
+              window.scrollTo(0, 0);
+            }}
+          >
             <Search />
             <input
               name="q"
@@ -126,6 +143,10 @@ function Home({ s }: { s: Store }) {
             </a>
           );
         })}
+        <a href="/agenda">
+          <CalendarDays />
+          Eventos
+        </a>
       </div>
       <h2>Escolha uma cidade</h2>
       <Cities s={s} />
@@ -245,7 +266,10 @@ function Browse({
   return (
     <>
       {city ? (
-        <Intro city={city} s={s} />
+        <>
+          <Intro city={city} s={s} />
+          <Services city={city} />
+        </>
       ) : (
         <h1>
           {map ? "Mapa da região" : fav ? "Favoritos" : "Explorar a região"}
@@ -386,14 +410,15 @@ function Detail({ p, s }: { p: Place; s: Store }) {
           </a>
         </p>
       ))}
+      <a href={"/colaborar?local=" + p.id}>Sugerir correção</a>
     </section>
   );
 }
 export default function App() {
   const s = usePlan();
-  const [url, navigate] = useState(location.href);
+  const [{ url }, navigate] = useState({ url: location.href });
   useEffect(() => {
-    const back = () => navigate(location.href);
+    const back = () => navigate({ url: location.href });
     function click(e: MouseEvent) {
       const a = e.target instanceof Element ? e.target.closest("a") : null;
       if (
@@ -446,7 +471,7 @@ export default function App() {
             {brand.name}
           </a>
           <nav>
-            {nav.slice(0, 5).map(([href, name, Icon]) => (
+            {nav.map(([href, name, Icon]) => (
               <a
                 href={href}
                 key={href}
@@ -483,6 +508,10 @@ export default function App() {
               fav={path === "/favoritos"}
               s={s}
             />
+          ) : path === "/agenda" ? (
+            <Agenda />
+          ) : path === "/colaborar" ? (
+            <Community s={s} />
           ) : path === "/roteiro" ? (
             <Plan s={s} />
           ) : (

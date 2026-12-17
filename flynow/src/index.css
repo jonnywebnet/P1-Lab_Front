@@ -505,3 +505,39 @@ textarea {
     flex-basis: 100%;
   }
 }
+main:focus {
+  outline: none;
+}
+.search button {
+  flex: none;
+  white-space: nowrap;
+}
+.search input {
+  flex: 1;
+  width: 0;
+}
+summary {
+  cursor: pointer;
+  font-weight: 750;
+  color: var(--sea);
+  min-height: 44px;
+  display: list-item;
+  padding: 9px 0;
+}
+details.panel {
+  padding: 4px 18px;
+  margin: 12px 0;
+}
+details[open].panel {
+  padding-bottom: 18px;
+}
+details article,
+.detail textarea[readonly] {
+  margin: 20px 0;
+}
+@media (min-width: 901px) and (max-width: 1040px) {
+  nav {
+    gap: 10px;
+    font-size: 0.8rem;
+  }
+}
