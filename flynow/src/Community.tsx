@@ -47,7 +47,7 @@ export function Agenda({ city }: { city?: City }) {
       </div>
       {events.map((e) => (
         <article key={e.id}>
-          <h3>{e.name}</h3>
+          <h2>{e.name}</h2>
           <p>
             {e.venue} · {getCity(e.city)?.name} · {e.status}
           </p>

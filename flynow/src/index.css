@@ -541,3 +541,12 @@ details article,
     font-size: 0.8rem;
   }
 }
+@media (max-width: 550px) {
+  nav a {
+    flex: 1;
+    min-width: 44px;
+  }
+  .card .row:last-child a {
+    min-height: 44px;
+  }
+}

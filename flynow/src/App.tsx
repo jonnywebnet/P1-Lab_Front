@@ -28,6 +28,7 @@ import {
   getPlace,
   searchPlaces,
   cityOf,
+  normalize,
   route,
   categories,
   type City,
@@ -261,7 +262,13 @@ function Browse({
   const items = searchPlaces(q, where, cat).filter(
     (p) => !fav || s.favorites.includes(p.id),
   );
-  const saved = cities.filter((c) => s.favorites.includes(c.id));
+  const saved = cities.filter(
+    (c) =>
+      s.favorites.includes(c.id) &&
+      (!where || where === c.id) &&
+      !cat &&
+      normalize(c.name).includes(normalize(q)),
+  );
   const limit = Math.max(12, Number(params.get("limite")) || 12);
   return (
     <>
@@ -389,6 +396,11 @@ function Detail({ p, s }: { p: Place; s: Store }) {
           <MapPin />
           Como chegar ↗
         </a>
+        {p.coords && (
+          <a href={"/mapa?" + new URLSearchParams({ cidade: c.id, q: p.name })}>
+            Ver marcador
+          </a>
+        )}
         {p.website && <a href={p.website}>Site ↗</a>}
         {p.phone && (
           <a href={"tel:+55" + p.phone.replace(/\D/g, "")}>{p.phone}</a>

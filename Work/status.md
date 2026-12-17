@@ -6,3 +6,4 @@
 4. Estrutura 8c36114. Rotas, busca, mapa sob demanda, favoritos e roteiro integrados. Lint e build OK. Validar navegador após instalar binário funcional, integrar colaboração e agenda.
 5. Base fcc9726. Agenda, serviços e contribuição local disponíveis. Lint/build OK. Chromium 360 px confirmou retorno, agenda, geração de correção e ajuste do botão Buscar. Segue bateria completa.
 6a. Base f88d782. Teste Chromium completo passou nas cinco larguras e 143 fichas. Adicionados terminais, gastronomia, feira e 8º marcador. Confirmar tiles externos, revisão final e PR.
+6b. Base a8f977d. Corrigida hierarquia na agenda. axe sem violações nas nove telas amostradas. Lint, build, Playwright e mapa externo via proxy passaram. Próximo passo é documentar e verificar PR.
