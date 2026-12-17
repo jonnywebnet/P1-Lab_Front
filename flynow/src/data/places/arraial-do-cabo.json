@@ -1,0 +1,168 @@
+[
+  {
+    "id": "arraial-do-cabo/praia-do-forno",
+    "name": "Praia do Forno",
+    "category": "p",
+    "summary": "Consulte as condições da trilha ou contrate transporte marítimo autorizado.",
+    "sources": [
+      "https://guia.melhoresdestinos.com.br/praias-de-arraial-do-cabo-e-cabo-frio-190-2275-p.html/",
+      "https://mapcarta.com/pt/38367098"
+    ],
+    "verifiedAt": "2026-12-16",
+    "coords": [
+      -22.966,
+      -42.01447
+    ]
+  },
+  {
+    "id": "arraial-do-cabo/praia-dos-anjos",
+    "name": "Praia dos Anjos",
+    "category": "p",
+    "summary": "Ponto de partida de barcos e referência para conhecer o núcleo histórico.",
+    "sources": [
+      "https://guia.melhoresdestinos.com.br/praias-de-arraial-do-cabo-e-cabo-frio-190-2275-p.html/"
+    ],
+    "verifiedAt": "2026-12-16"
+  },
+  {
+    "id": "arraial-do-cabo/museu-oceanografico",
+    "name": "Museu Oceanográfico",
+    "category": "c",
+    "summary": "Acervo de organismos marinhos e instrumentos de pesquisa. Confirme a abertura.",
+    "sources": [
+      "https://www.turismo.rj.gov.br/cidades/arraial-do-cabo/"
+    ],
+    "verifiedAt": "2026-12-16"
+  },
+  {
+    "id": "arraial-do-cabo/be-happy-sorveteria-e-cafeteria",
+    "name": "Be Happy Sorveteria e Cafeteria",
+    "category": "g",
+    "summary": "Parada para sorvete ou café na Praia dos Anjos.",
+    "sources": [
+      "https://www.turismo.rj.gov.br/cidades/arraial-do-cabo/"
+    ],
+    "verifiedAt": "2026-12-16",
+    "area": "Praia dos Anjos",
+    "address": "Rua Vera Cruz, 02"
+  },
+  {
+    "id": "arraial-do-cabo/pousada-pilar",
+    "name": "Pousada Pilar",
+    "category": "h",
+    "summary": "Consulte a disponibilidade de suítes adaptadas e elevador.",
+    "sources": [
+      "https://www.turismo.rj.gov.br/cidades/arraial-do-cabo/"
+    ],
+    "verifiedAt": "2026-12-16",
+    "area": "Praia dos Anjos",
+    "address": "Rua Aprígio Martins, 27",
+    "phone": "(22) 2622-1992"
+  },
+  {
+    "id": "arraial-do-cabo/prainha",
+    "name": "Prainha",
+    "category": "p",
+    "summary": "Uma das primeiras vistas de mar na chegada à cidade.",
+    "sources": [
+      "https://guia.melhoresdestinos.com.br/praias-de-arraial-do-cabo-e-cabo-frio-190-2275-p.html/"
+    ],
+    "verifiedAt": "2026-12-16"
+  },
+  {
+    "id": "arraial-do-cabo/prainhas-do-pontal-do-atalaia",
+    "name": "Prainhas do Pontal do Atalaia",
+    "category": "p",
+    "summary": "O acesso pela escadaria exige disposição para a volta. Consulte restrições de veículos.",
+    "sources": [
+      "https://www.turismo.rj.gov.br/cidades/arraial-do-cabo/"
+    ],
+    "verifiedAt": "2026-12-16"
+  },
+  {
+    "id": "arraial-do-cabo/praia-do-pontal",
+    "name": "Praia do Pontal",
+    "category": "p",
+    "summary": "Procure a faixa de casuarinas depois do pórtico.",
+    "sources": [
+      "https://www.turismo.rj.gov.br/cidades/arraial-do-cabo/"
+    ],
+    "verifiedAt": "2026-12-16"
+  },
+  {
+    "id": "arraial-do-cabo/praia-do-farol",
+    "name": "Praia do Farol",
+    "category": "p",
+    "summary": "Visita marítima controlada. Confirme desembarque e autorização com o operador.",
+    "sources": [
+      "https://www.turismo.rj.gov.br/cidades/arraial-do-cabo/",
+      "https://guia.melhoresdestinos.com.br/praias-de-arraial-do-cabo-e-cabo-frio-190-2275-p.html/"
+    ],
+    "verifiedAt": "2026-12-16"
+  },
+  {
+    "id": "arraial-do-cabo/ponta-da-alcaira",
+    "name": "Ponta da Alcaíra",
+    "category": "e",
+    "summary": "Conhecida como Arubinha, atrai praticantes de kite e windsurf na lagoa.",
+    "sources": [
+      "https://www.turismo.rj.gov.br/cidades/arraial-do-cabo/"
+    ],
+    "verifiedAt": "2026-12-16"
+  },
+  {
+    "id": "arraial-do-cabo/igreja-nossa-senhora-dos-remedios",
+    "name": "Igreja Nossa Senhora dos Remédios",
+    "category": "c",
+    "summary": "Marco da história religiosa para incluir no passeio pela Praia dos Anjos.",
+    "sources": [
+      "https://www.turismo.rj.gov.br/cidades/arraial-do-cabo/"
+    ],
+    "verifiedAt": "2026-12-16"
+  },
+  {
+    "id": "arraial-do-cabo/cavalo-marinho-turismo-nautico",
+    "name": "Cavalo Marinho Turismo Náutico",
+    "category": "n",
+    "summary": "Consulte roteiro, registro e condições de saída antes de reservar o barco.",
+    "sources": [
+      "https://www.turismo.rj.gov.br/cidades/arraial-do-cabo/"
+    ],
+    "verifiedAt": "2026-12-16",
+    "website": "https://www.cavalomarinhoarraial.com.br/"
+  },
+  {
+    "id": "arraial-do-cabo/pousada-do-timoneiro",
+    "name": "Pousada do Timoneiro",
+    "category": "h",
+    "summary": "Base para quem prefere ficar na Praia Grande.",
+    "sources": [
+      "https://www.turismo.rj.gov.br/cidades/arraial-do-cabo/"
+    ],
+    "verifiedAt": "2026-12-16",
+    "area": "Praia Grande",
+    "address": "Av. Getúlio Vargas, 103",
+    "phone": "(22) 2622-4751"
+  },
+  {
+    "id": "arraial-do-cabo/restaurante-sol-na-cozinha",
+    "name": "Restaurante Sol na Cozinha",
+    "category": "g",
+    "summary": "Confira o menu da casa e a necessidade de reserva.",
+    "sources": [
+      "https://www.turismo.rj.gov.br/cidades/arraial-do-cabo/"
+    ],
+    "verifiedAt": "2026-12-16",
+    "website": "https://www.solnacozinha.com.br/"
+  },
+  {
+    "id": "arraial-do-cabo/praia-grande",
+    "name": "Praia Grande",
+    "category": "p",
+    "summary": "Faixa de mar aberto para acompanhar o pôr do sol.",
+    "sources": [
+      "https://guia.melhoresdestinos.com.br/praias-de-arraial-do-cabo-e-cabo-frio-190-2275-p.html/"
+    ],
+    "verifiedAt": "2026-12-16"
+  }
+]

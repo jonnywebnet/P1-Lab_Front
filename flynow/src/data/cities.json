@@ -1,0 +1,93 @@
+[
+  {
+    "id": "saquarema",
+    "name": "Saquarema",
+    "summary": "Da areia de Itaúna ao palco do Mário Lago, alterne surfe, cultura e uma volta pela lagoa.",
+    "source": "https://www.turismo.rj.gov.br/cidades/saquarema/",
+    "verifiedAt": "2026-12-16",
+    "legacy": "0",
+    "cover": {
+      "src": "/0.webp",
+      "author": "JORGE PAQUETA",
+      "license": "by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:SAQUAREMA_09.JPG"
+    }
+  },
+  {
+    "id": "arraial-do-cabo",
+    "name": "Arraial do Cabo",
+    "summary": "Comece na Praia dos Anjos e confira os acessos antes de escolher entre trilha e barco.",
+    "source": "https://www.turismo.rj.gov.br/cidades/arraial-do-cabo/",
+    "verifiedAt": "2026-12-16",
+    "legacy": "1",
+    "cover": {
+      "src": "/1.webp",
+      "author": "marcusrg",
+      "license": "by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Cidade_de_Arraial_do_Cabo.jpg"
+    }
+  },
+  {
+    "id": "armacao-dos-buzios",
+    "name": "Armação dos Búzios",
+    "summary": "Caminhe pela Orla Bardot, explore enseadas e termine o dia na Rua das Pedras.",
+    "source": "https://www.turismo.rj.gov.br/cidades/armacao-dos-buzios/",
+    "verifiedAt": "2026-12-16",
+    "legacy": "2",
+    "cover": {
+      "src": "/2.webp",
+      "author": "Mariordo Mario Roberto Duran Ortiz",
+      "license": "by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Buzios_11_2006_03.JPG"
+    }
+  },
+  {
+    "id": "cabo-frio",
+    "name": "Cabo Frio",
+    "summary": "Combine o Forte com a história da Passagem e reserve tempo para o comércio local.",
+    "source": "https://www.turismo.rj.gov.br/cidades/cabo-frio/",
+    "verifiedAt": "2026-12-16",
+    "legacy": "3",
+    "cover": {
+      "src": "/3.webp",
+      "author": "Ezarate",
+      "license": "by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:PlayaForteSaoMateo3-CaboFrio-Brasil-feb2016.jpg"
+    }
+  },
+  {
+    "id": "araruama",
+    "name": "Araruama",
+    "summary": "Siga a orla da laguna até Iguabinha ou conheça o lado oceânico de Praia Seca.",
+    "source": "https://www.turismo.rj.gov.br/cidades/araruama/",
+    "verifiedAt": "2026-12-16",
+    "legacy": "4",
+    "cover": {
+      "src": "/4.webp",
+      "author": "Guilherme Alves dos Santos",
+      "license": "by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Praia_de_Iguabinha_%28distrito_de_Araruama%29.jpg"
+    }
+  },
+  {
+    "id": "sao-pedro-da-aldeia",
+    "name": "São Pedro da Aldeia",
+    "summary": "Descubra a arte da Casa da Flor e veja o pôr do sol no Sudoeste.",
+    "source": "https://www.turismo.rj.gov.br/cidades/sao-pedro-da-aldeia/",
+    "verifiedAt": "2026-12-16",
+    "legacy": "5",
+    "cover": {
+      "src": "/5.webp",
+      "author": "Jean Lucas 13",
+      "license": "by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:S%C3%A3o_Pedro_15.jpg"
+    }
+  },
+  {
+    "id": "iguaba-grande",
+    "name": "Iguaba Grande",
+    "summary": "Entre palmeiras e praças, descubra a história da cidade às margens da lagoa.",
+    "source": "https://www.turismo.rj.gov.br/cidades/iguaba-grande/",
+    "verifiedAt": "2026-12-16"
+  }
+]

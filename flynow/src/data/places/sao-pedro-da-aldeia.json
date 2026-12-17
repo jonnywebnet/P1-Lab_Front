@@ -1,0 +1,166 @@
+[
+  {
+    "id": "sao-pedro-da-aldeia/praia-do-sudoeste",
+    "name": "Praia do Sudoeste",
+    "category": "p",
+    "summary": "Reserve o fim da tarde para ver o sol baixar sobre a lagoa.",
+    "sources": [
+      "https://www.turismo.rj.gov.br/cidades/sao-pedro-da-aldeia/",
+      "https://mapcarta.com/pt/38367370"
+    ],
+    "verifiedAt": "2026-12-16",
+    "coords": [
+      -22.87303,
+      -42.1173
+    ]
+  },
+  {
+    "id": "sao-pedro-da-aldeia/casa-da-flor",
+    "name": "Casa da Flor",
+    "category": "c",
+    "summary": "Procure os fragmentos reaproveitados na arquitetura de Gabriel Joaquim dos Santos. Confirme as visitas.",
+    "sources": [
+      "https://www.turismo.rj.gov.br/cidades/sao-pedro-da-aldeia/"
+    ],
+    "verifiedAt": "2026-12-16"
+  },
+  {
+    "id": "sao-pedro-da-aldeia/restaurante-e-quiosque-xodo-da-praia",
+    "name": "Restaurante e Quiosque Xodó da Praia",
+    "category": "g",
+    "summary": "Para fazer uma pausa à mesa na Praia do Sudoeste.",
+    "sources": [
+      "https://www.turismo.rj.gov.br/cidades/sao-pedro-da-aldeia/"
+    ],
+    "verifiedAt": "2026-12-16"
+  },
+  {
+    "id": "sao-pedro-da-aldeia/pousada-enseada-das-garcas",
+    "name": "Pousada Enseada das Garças",
+    "category": "h",
+    "summary": "Hospedagem na região da Praia do Sudoeste para combinar com atividades náuticas.",
+    "sources": [
+      "https://www.turismo.rj.gov.br/cidades/sao-pedro-da-aldeia/",
+      "https://www.enseadadasgarcas.com.br/localizacao"
+    ],
+    "verifiedAt": "2026-12-16",
+    "area": "Sudoeste",
+    "website": "https://www.enseadadasgarcas.com.br/localizacao"
+  },
+  {
+    "id": "sao-pedro-da-aldeia/igreja-matriz-de-sao-pedro",
+    "name": "Igreja Matriz de São Pedro",
+    "category": "c",
+    "summary": "Conheça o patrimônio ligado à história dos jesuítas.",
+    "sources": [
+      "https://www.turismo.rj.gov.br/cidades/sao-pedro-da-aldeia/"
+    ],
+    "verifiedAt": "2026-12-16"
+  },
+  {
+    "id": "sao-pedro-da-aldeia/teatro-municipal-atila-soares-da-costa",
+    "name": "Teatro Municipal Átila Soares da Costa",
+    "category": "c",
+    "summary": "Consulte as sessões infantis e adultas em Nova São Pedro.",
+    "sources": [
+      "https://www.turismo.rj.gov.br/cidades/sao-pedro-da-aldeia/"
+    ],
+    "verifiedAt": "2026-12-16",
+    "area": "Nova São Pedro"
+  },
+  {
+    "id": "sao-pedro-da-aldeia/museu-da-aviacao-naval",
+    "name": "Museu da Aviação Naval",
+    "category": "c",
+    "summary": "Para conhecer a história da aviação. Verifique as regras de entrada na área militar.",
+    "sources": [
+      "https://www.turismo.rj.gov.br/cidades/sao-pedro-da-aldeia/"
+    ],
+    "verifiedAt": "2026-12-16"
+  },
+  {
+    "id": "sao-pedro-da-aldeia/casa-do-artesao",
+    "name": "Casa do Artesão",
+    "category": "l",
+    "summary": "Procure o trabalho dos artesãos na Praça Hermógenes Freire da Costa.",
+    "sources": [
+      "https://www.turismo.rj.gov.br/cidades/sao-pedro-da-aldeia/"
+    ],
+    "verifiedAt": "2026-12-16",
+    "area": "Centro"
+  },
+  {
+    "id": "sao-pedro-da-aldeia/praca-hermogenes-freire-da-costa",
+    "name": "Praça Hermógenes Freire da Costa",
+    "category": "e",
+    "summary": "Praça com pista de skate e brinquedos junto à Praia do Centro.",
+    "sources": [
+      "https://www.turismo.rj.gov.br/cidades/sao-pedro-da-aldeia/"
+    ],
+    "verifiedAt": "2026-12-16",
+    "area": "Centro"
+  },
+  {
+    "id": "sao-pedro-da-aldeia/praia-linda",
+    "name": "Praia Linda",
+    "category": "p",
+    "summary": "Orla de bares e quiosques para uma pausa junto à lagoa.",
+    "sources": [
+      "https://www.turismo.rj.gov.br/cidades/sao-pedro-da-aldeia/"
+    ],
+    "verifiedAt": "2026-12-16"
+  },
+  {
+    "id": "sao-pedro-da-aldeia/praia-da-pitoria",
+    "name": "Praia da Pitória",
+    "category": "p",
+    "summary": "Inclua esta margem da lagoa no percurso pelas praias aldeenses.",
+    "sources": [
+      "https://transparencia.pmspa.rj.gov.br/webrun/tmp/PortalServices/5283-2024.pdf#page=127"
+    ],
+    "verifiedAt": "2026-12-16"
+  },
+  {
+    "id": "sao-pedro-da-aldeia/praia-do-sol",
+    "name": "Praia do Sol",
+    "category": "p",
+    "summary": "Consulte a programação musical dos quiosques para o fim de semana.",
+    "sources": [
+      "https://www.turismo.rj.gov.br/cidades/sao-pedro-da-aldeia/"
+    ],
+    "verifiedAt": "2026-12-16"
+  },
+  {
+    "id": "sao-pedro-da-aldeia/praia-do-centro",
+    "name": "Praia do Centro",
+    "category": "p",
+    "summary": "Combine a vista da lagoa com o passeio pela praça.",
+    "sources": [
+      "https://www.turismo.rj.gov.br/cidades/sao-pedro-da-aldeia/"
+    ],
+    "verifiedAt": "2026-12-16",
+    "area": "Centro"
+  },
+  {
+    "id": "sao-pedro-da-aldeia/restaurante-cantinho-do-peixe",
+    "name": "Restaurante Cantinho do Peixe",
+    "category": "g",
+    "summary": "Alternativa para uma refeição no bairro Estação.",
+    "sources": [
+      "https://www.turismo.rj.gov.br/cidades/sao-pedro-da-aldeia/"
+    ],
+    "verifiedAt": "2026-12-16",
+    "area": "Estação"
+  },
+  {
+    "id": "sao-pedro-da-aldeia/restaurante-toshi",
+    "name": "Restaurante Toshi",
+    "category": "g",
+    "summary": "Opção para jantar no polo gastronômico central. Consulte o expediente.",
+    "sources": [
+      "https://www.turismo.rj.gov.br/cidades/sao-pedro-da-aldeia/"
+    ],
+    "verifiedAt": "2026-12-16",
+    "area": "Centro"
+  }
+]

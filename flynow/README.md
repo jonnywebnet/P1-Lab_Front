@@ -1,20 +1,40 @@
-# Flynow
+# Guia da Região dos Lagos • beta 0.1
 
-Projeto de Laboratório de Programação Front-End em React, TypeScript e Vite.
+React, TypeScript e Vite. Dentro de flynow, use Node 24 e execute:
 
-Dentro de flynow, execute `npm ci` e `npm run dev`. Valide com `npm run lint` e `npm run build`. A saída de produção fica em dist.
+```sh
+npm ci
+npm run dev
+```
 
-A busca ignora acentos e consulta seis cidades da Região dos Lagos e seis outros destinos por cidade, país ou atração. Os detalhes consultam a Wikipédia em português e permitem repetir consultas com erro. Fotos e dicas locais continuam disponíveis sem essa API.
+Para validar e simular produção:
 
-Favoritos e viagens ficam no localStorage do navegador (flynow-v1). Limpar os dados do site apaga os planos. Não há cadastro, sincronização ou reserva comercial.
+```sh
+npm run lint
+npm run build
+npm run preview -- --host 127.0.0.1 --port 4174
+```
 
-## Imagens
+O build roda npm run validate e tsc antes do Vite. Com o preview aberto, em outro terminal, instale Playwright em um ambiente Python separado e rode o teste a partir de flynow:
 
-- [Salvadorpelourinho.jpg, Andrevruas](https://commons.wikimedia.org/wiki/File:Salvadorpelourinho.jpg), redimensionada e comprimida, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
-- Unsplash: [Paris](https://images.unsplash.com/photo-1502602898657-3e91760cbb34), [Rio](https://images.unsplash.com/photo-1483729558449-99ef09a8c325), [Roma](https://images.unsplash.com/photo-1552832230-c0197dd311b5), [Tóquio](https://images.unsplash.com/photo-1540959733332-eab4deabeeaf), [Porto](https://images.unsplash.com/photo-1555881400-74d7acaacd8b).
+```sh
+python -m pip install playwright
+python -m playwright install chromium
+python tests/smoke.py
+```
 
-## Região dos Lagos
+CHROMIUM aceita um caminho alternativo para o executável. O teste intercepta tiles para simular falha, não exige serviço de mapas, segredo nem Django. O teste de expiração usa o evento de dezembro de 2026. Atualize os casos de regressão junto a mudanças no catálogo.
 
-Os dados e créditos das fotos ficam em src/places.ts e nos detalhes de cada cidade. As fotos da região foram recortadas e convertidas para WebP, mantendo as respectivas licenças Creative Commons. Referência de turismo: https://www.turismo.rj.gov.br/
+## Publicar conteúdo
 
-Sem VITE_PARTNERS_API, a proposta é um arquivo local. Para receber pedidos, publique o backend e encaminhe /api/partners/ ao Django na mesma origem. Defina VITE_PARTNERS_API=/api/partners/ e refaça o build. Para desenvolvimento, use o proxy do Vite.
+1. Para uma cidade, adicione a src/data/cities.json um id permanente sem acentos, nome, resumo, source HTTPS e verifiedAt AAAA-MM-DD. Crie src/data/places/ID.json com ao menos uma ficha. Mantenha Saquarema na primeira posição para a capa. Se houver foto, guarde WebP autorizado em public e inclua src, author, license e source no objeto cover. O validador aceita CC BY e BY-SA nas versões indicadas. Sem imagem, omita cover.
+2. Para um lugar, copie uma ficha da cidade. Mantenha id no formato cidade/slug e nunca recalcule IDs por mudança de nome. Use category de src/data/categories.json, name, summary autoral, sources com URLs públicas e verifiedAt. Omita dados incertos. coords é [latitude,longitude] do próprio atrativo. Documente a origem. Teste busca, rota e ficha. Para uma nova categoria, inclua também seu ícone em App.tsx.
+3. Eventos ficam em src/data/events.json. Inclua id, city, name, venue, start, end, status (programado ou cancelado), source oficial e verifiedAt. Datas ISO inclusivas em São Paulo. Registros cancelados e encerrados saem da lista. Não reutilize a edição anterior para afirmar uma data futura.
+4. Receba propostas JSON pelo canal combinado. Verifique a fonte e a titularidade de mídia antes de transcrever somente informações públicas. Não faça commit dos arquivos de colaboradores. O formulário não envia dados. Rode validação, lint, build, smoke e revise o diff antes do PR.
+
+## Operação
+
+- Favoritos, anotações, roteiros e rascunhos usam flynow-v2. O primeiro salvamento copia dados regionais de flynow-v1 e viagens livres. O original é preservado, favoritos externos ficam só na versão anterior. As chaves permanecem fixas para evitar perda ao trocar a marca. Não há sincronização entre dispositivos, origens ou abas concorrentes.
+- Edite src/config/brand.ts e public/ondas.svg para nome, ícone e metadados gerais. Deploy estático com raiz flynow, saída dist e fallback vercel.json. Revise /cidades/saquarema/teatro-municipal-mario-lago com refresh. A beta usa noindex. robots permite a leitura da diretiva. Sem sitemap público até definir a origem canônica. Metadados por rota dependem de JavaScript, compartilhamentos por robôs podem exibir apenas o título geral.
+- [Política de tiles](https://operations.osmfoundation.org/policies/tiles/). Leaflet carrega por clique em MapView.tsx. Preserve atribuição, Referer e cache HTTP normal. Sem prefetch nem download offline. Para crescer, contratar ou hospedar provedor compatível após autorização, sem contar com SLA público. [Rotas externas](https://developers.google.com/maps/documentation/urls/get-started) usam nome, endereço quando disponível e município. O serviço externo resolve o destino. Confirme o ponto e os acessos antes de partir.
+- Não há variáveis obrigatórias, telemetria própria, previsão embutida, PWA, câmeras ou Street View incorporado. Consulte Work/pesquisa/midia.md. Não inclua chaves em commits. O contrato futuro do Django está em Work/03-arquitetura.md na raiz. A API partners antiga não é chamada.

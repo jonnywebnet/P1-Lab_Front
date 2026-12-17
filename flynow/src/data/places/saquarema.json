@@ -1,0 +1,486 @@
+[
+  {
+    "id": "saquarema/teatro-municipal-mario-lago",
+    "name": "Teatro Municipal Mário Lago",
+    "category": "c",
+    "summary": "No térreo da prefeitura, recebe espetáculos de dança e teatro. Consulte a bilheteria antes de sair.",
+    "sources": [
+      "https://www.saquarema.rj.gov.br/cultura/",
+      "https://www.saquarema.rj.gov.br/teatro-mario-lago-recebe-apresentacoes-de-ballet-no-sabado-e-no-domingo/",
+      "https://mapcarta.com/pt/37356134"
+    ],
+    "verifiedAt": "2026-12-16",
+    "area": "Centro",
+    "address": "Rua Cel. Madureira, 77",
+    "coords": [
+      -22.93251,
+      -42.4969
+    ]
+  },
+  {
+    "id": "saquarema/praia-de-itauna",
+    "name": "Praia de Itaúna",
+    "category": "p",
+    "summary": "Procure o Point para acompanhar o surfe da areia e combine com a Barrinha.",
+    "sources": [
+      "https://www.turismo.rj.gov.br/cidades/saquarema/",
+      "https://www.saquarema.rj.gov.br/turismo/",
+      "https://mapcarta.com/pt/W46963508"
+    ],
+    "verifiedAt": "2026-12-16",
+    "area": "Itaúna",
+    "coords": [
+      -22.93598,
+      -42.44065
+    ]
+  },
+  {
+    "id": "saquarema/igreja-de-nossa-senhora-de-nazareth",
+    "name": "Igreja de Nossa Senhora de Nazareth",
+    "category": "c",
+    "summary": "Suba ao outeiro pela vista e conheça a tradição do Círio de Nazaré. Respeite as celebrações.",
+    "sources": [
+      "https://www.turismo.rj.gov.br/cidades/saquarema/",
+      "https://www.saquarema.rj.gov.br/turismo/"
+    ],
+    "verifiedAt": "2026-12-16",
+    "area": "Centro"
+  },
+  {
+    "id": "saquarema/pousada-ondas-de-itauna",
+    "name": "Pousada Ondas de Itaúna",
+    "category": "h",
+    "summary": "Base na Avenida Oceânica para quem quer ficar no bairro do surfe. Confirme a reserva diretamente.",
+    "sources": [
+      "https://www.turismo.rj.gov.br/cidades/saquarema/"
+    ],
+    "verifiedAt": "2026-12-16",
+    "area": "Itaúna",
+    "address": "Av. Oceânica, 1661",
+    "phone": "(22) 2651-7883"
+  },
+  {
+    "id": "saquarema/restaurante-maasai",
+    "name": "Restaurante Maasai",
+    "category": "g",
+    "summary": "Para provar frutos do mar na Travessa Itaúna.",
+    "sources": [
+      "https://www.turismo.rj.gov.br/cidades/saquarema/"
+    ],
+    "verifiedAt": "2026-12-16",
+    "area": "Itaúna",
+    "address": "Travessa Itaúna, 17"
+  },
+  {
+    "id": "saquarema/casa-da-praia-itauna",
+    "name": "Casa da Praia Itaúna",
+    "category": "b",
+    "summary": "Bar e restaurante para o fim do dia, com carnes e frutos do mar. Confira o horário do jantar.",
+    "sources": [
+      "https://www.turismo.rj.gov.br/cidades/saquarema/",
+      "https://saquarematv.com.br/perguntas/onde-sair-a-noite-em-saquarema"
+    ],
+    "verifiedAt": "2026-12-16",
+    "area": "Itaúna",
+    "address": "Av. Oceânica, 1564"
+  },
+  {
+    "id": "saquarema/centro-de-atendimento-ao-turista",
+    "name": "Centro de Atendimento ao Turista",
+    "category": "s",
+    "summary": "Peça informações sobre acessos e os carimbos do passaporte turístico municipal.",
+    "sources": [
+      "https://www.saquarema.rj.gov.br/saquarema-inova-com-novo-site-e-passaporte-de-turismo/"
+    ],
+    "verifiedAt": "2026-12-16",
+    "address": "Rua Barão de Saquarema, 451",
+    "website": "https://apaixonese.saquarema.rj.gov.br/"
+  },
+  {
+    "id": "saquarema/casa-de-cultura-walmir-ayala",
+    "name": "Casa de Cultura Walmir Ayala",
+    "category": "c",
+    "summary": "Procure exposições temporárias, oficinas e encontros de literatura no casarão.",
+    "sources": [
+      "https://www.saquarema.rj.gov.br/cultura/"
+    ],
+    "verifiedAt": "2026-12-16"
+  },
+  {
+    "id": "saquarema/centro-de-desenvolvimento-de-voleibol",
+    "name": "Centro de Desenvolvimento de Voleibol",
+    "category": "e",
+    "summary": "O centro de treino da seleção recebe visitas guiadas com agendamento. Confirme se o museu integra a visita.",
+    "sources": [
+      "https://www.turismo.rj.gov.br/cidades/saquarema/",
+      "https://wp.cbv.com.br/institucional/centro-de-desenvolvimento-de-voleibol-saquarema-enel-infraestrutura"
+    ],
+    "verifiedAt": "2026-12-16",
+    "area": "Barra Nova",
+    "address": "Av. Ministro Salgado Filho, 7000",
+    "phone": "(21) 96808-9259",
+    "website": "https://wp.cbv.com.br/institucional/centro-de-desenvolvimento-de-voleibol-saquarema-enel-infraestrutura"
+  },
+  {
+    "id": "saquarema/templo-do-rock",
+    "name": "Templo do Rock",
+    "category": "c",
+    "summary": "A antiga casa de Serguei reúne objetos e fotografias da história do rock. Consulte o CAT sobre visitas internas.",
+    "sources": [
+      "https://www.turismo.rj.gov.br/cidades/saquarema/",
+      "https://www.saquarema.rj.gov.br/turismo/"
+    ],
+    "verifiedAt": "2026-12-16"
+  },
+  {
+    "id": "saquarema/praca-oscar-de-macedo",
+    "name": "Praça Oscar de Macedo",
+    "category": "l",
+    "summary": "Ponto do roteiro a pé para conhecer a feira de artesanato. Confirme os dias de montagem.",
+    "sources": [
+      "https://www.saquarema.rj.gov.br/turismo/"
+    ],
+    "verifiedAt": "2026-12-16",
+    "area": "Centro"
+  },
+  {
+    "id": "saquarema/praia-da-vila",
+    "name": "Praia da Vila",
+    "category": "p",
+    "summary": "Uma parada de mar no passeio a pé entre a igreja e os espaços culturais.",
+    "sources": [
+      "https://www.saquarema.rj.gov.br/turismo/"
+    ],
+    "verifiedAt": "2026-12-16"
+  },
+  {
+    "id": "saquarema/prainha",
+    "name": "Prainha",
+    "category": "p",
+    "summary": "Encaixe esta pequena praia no passeio pela gruta e pela Casa da Pedra.",
+    "sources": [
+      "https://www.saquarema.rj.gov.br/turismo/"
+    ],
+    "verifiedAt": "2026-12-16"
+  },
+  {
+    "id": "saquarema/praia-da-barrinha",
+    "name": "Praia da Barrinha",
+    "category": "p",
+    "summary": "Trecho de Itaúna para combinar com a caminhada pela ponte.",
+    "sources": [
+      "https://www.saquarema.rj.gov.br/turismo/"
+    ],
+    "verifiedAt": "2026-12-16",
+    "area": "Itaúna"
+  },
+  {
+    "id": "saquarema/praia-de-jacone",
+    "name": "Praia de Jaconé",
+    "category": "p",
+    "summary": "Opção de mar para combinar com a praça do bairro.",
+    "sources": [
+      "https://www.turismo.rj.gov.br/cidades/saquarema/"
+    ],
+    "verifiedAt": "2026-12-16",
+    "area": "Jaconé"
+  },
+  {
+    "id": "saquarema/praia-de-vilatur",
+    "name": "Praia de Vilatur",
+    "category": "p",
+    "summary": "Inclua o litoral de Vilatur em um dia dedicado à parte leste da cidade.",
+    "sources": [
+      "https://www.turismo.rj.gov.br/cidades/saquarema/"
+    ],
+    "verifiedAt": "2026-12-16",
+    "area": "Vilatur"
+  },
+  {
+    "id": "saquarema/praia-de-barra-nova",
+    "name": "Praia de Barra Nova",
+    "category": "p",
+    "summary": "Passe pela orla no dia da visita agendada ao centro de vôlei.",
+    "sources": [
+      "https://www.saquarema.rj.gov.br/turismo/"
+    ],
+    "verifiedAt": "2026-12-16",
+    "area": "Barra Nova"
+  },
+  {
+    "id": "saquarema/praia-do-boqueirao",
+    "name": "Praia do Boqueirão",
+    "category": "p",
+    "summary": "Combine a praia com uma refeição no bairro entre a lagoa e o mar.",
+    "sources": [
+      "https://www.saquarema.rj.gov.br/turismo/"
+    ],
+    "verifiedAt": "2026-12-16",
+    "area": "Boqueirão"
+  },
+  {
+    "id": "saquarema/lagoa-de-saquarema",
+    "name": "Lagoa de Saquarema",
+    "category": "p",
+    "summary": "Observe a paisagem junto à ponte e procure as canoas havaianas na água.",
+    "sources": [
+      "https://www.turismo.rj.gov.br/cidades/saquarema/",
+      "https://www.saquarema.rj.gov.br/turismo/"
+    ],
+    "verifiedAt": "2026-12-16"
+  },
+  {
+    "id": "saquarema/lagoa-de-jacone",
+    "name": "Lagoa de Jaconé",
+    "category": "p",
+    "summary": "Contraponto à praia oceânica do distrito. Verifique as áreas de acesso público.",
+    "sources": [
+      "https://www.turismo.rj.gov.br/cidades/saquarema/"
+    ],
+    "verifiedAt": "2026-12-16",
+    "area": "Jaconé"
+  },
+  {
+    "id": "saquarema/mirante-do-morro-da-cruz",
+    "name": "Mirante do Morro da Cruz",
+    "category": "n",
+    "summary": "Ponto panorâmico do roteiro a pé municipal. Consulte o CAT sobre o estado da subida.",
+    "sources": [
+      "https://www.turismo.rj.gov.br/cidades/saquarema/",
+      "https://www.saquarema.rj.gov.br/turismo/"
+    ],
+    "verifiedAt": "2026-12-16"
+  },
+  {
+    "id": "saquarema/ponte-de-saquarema",
+    "name": "Ponte de Saquarema",
+    "category": "n",
+    "summary": "Observe a ligação da lagoa com o mar na caminhada em direção à Barrinha.",
+    "sources": [
+      "https://www.saquarema.rj.gov.br/turismo/"
+    ],
+    "verifiedAt": "2026-12-16"
+  },
+  {
+    "id": "saquarema/gruta-de-nossa-senhora-de-lourdes",
+    "name": "Gruta de Nossa Senhora de Lourdes",
+    "category": "c",
+    "summary": "Parada de devoção para incluir no percurso pelo outeiro da igreja.",
+    "sources": [
+      "https://www.saquarema.rj.gov.br/turismo/"
+    ],
+    "verifiedAt": "2026-12-16"
+  },
+  {
+    "id": "saquarema/capela-de-sao-pedro",
+    "name": "Capela de São Pedro",
+    "category": "c",
+    "summary": "Conheça a ligação entre a fé e a pesca na Praça dos Pescadores.",
+    "sources": [
+      "https://www.saquarema.rj.gov.br/turismo/"
+    ],
+    "verifiedAt": "2026-12-16"
+  },
+  {
+    "id": "saquarema/praca-antenor-de-oliveira",
+    "name": "Praça Antenor de Oliveira",
+    "category": "e",
+    "summary": "Conhecida como Praça do Canhão, é uma referência para começar o roteiro a pé.",
+    "sources": [
+      "https://www.saquarema.rj.gov.br/turismo/"
+    ],
+    "verifiedAt": "2026-12-16",
+    "area": "Centro"
+  },
+  {
+    "id": "saquarema/praca-de-jacone",
+    "name": "Praça de Jaconé",
+    "category": "e",
+    "summary": "Ponto de encontro para reunir o grupo depois da praia.",
+    "sources": [
+      "https://www.turismo.rj.gov.br/cidades/saquarema/"
+    ],
+    "verifiedAt": "2026-12-16",
+    "area": "Jaconé"
+  },
+  {
+    "id": "saquarema/pista-de-skate-rafael-mascarenhas",
+    "name": "Pista de Skate Rafael Mascarenhas",
+    "category": "e",
+    "summary": "Parada para quem quer acompanhar o skate no circuito a pé.",
+    "sources": [
+      "https://www.saquarema.rj.gov.br/turismo/"
+    ],
+    "verifiedAt": "2026-12-16"
+  },
+  {
+    "id": "saquarema/centro-de-treinamento-de-surf-leo-neves",
+    "name": "Centro de Treinamento de Surf Léo Neves",
+    "category": "e",
+    "summary": "Referência do surfe em Itaúna. Consulte a equipe local sobre atividades abertas.",
+    "sources": [
+      "https://www.saquarema.rj.gov.br/turismo/"
+    ],
+    "verifiedAt": "2026-12-16",
+    "area": "Itaúna"
+  },
+  {
+    "id": "saquarema/restaurante-mac-bel",
+    "name": "Restaurante Mac Bel",
+    "category": "g",
+    "summary": "Cozinha brasileira para uma parada na Avenida Saquarema.",
+    "sources": [
+      "https://www.turismo.rj.gov.br/cidades/saquarema/"
+    ],
+    "verifiedAt": "2026-12-16",
+    "area": "Bacaxá",
+    "address": "Av. Saquarema, 5440"
+  },
+  {
+    "id": "saquarema/carlitos-macarrao-cia",
+    "name": "Carlito’s Macarrão & Cia",
+    "category": "g",
+    "summary": "Opção de massas para uma refeição em Bacaxá.",
+    "sources": [
+      "https://www.turismo.rj.gov.br/cidades/saquarema/"
+    ],
+    "verifiedAt": "2026-12-16",
+    "area": "Bacaxá",
+    "address": "Rua Professor Souza, 373"
+  },
+  {
+    "id": "saquarema/restaurante-tempero-mineiro",
+    "name": "Restaurante Tempero Mineiro",
+    "category": "g",
+    "summary": "Self-service de comida mineira para quem chega pela Amaral Peixoto.",
+    "sources": [
+      "https://www.turismo.rj.gov.br/cidades/saquarema/"
+    ],
+    "verifiedAt": "2026-12-16",
+    "area": "Sampaio Corrêa",
+    "address": "Rodovia Amaral Peixoto, km 52"
+  },
+  {
+    "id": "saquarema/basto-sushi",
+    "name": "Bastô Sushi",
+    "category": "g",
+    "summary": "Culinária japonesa no Pinpoint.",
+    "sources": [
+      "https://www.turismo.rj.gov.br/cidades/saquarema/"
+    ],
+    "verifiedAt": "2026-12-16",
+    "area": "Porto da Roça",
+    "address": "Av. Saquarema, 3151"
+  },
+  {
+    "id": "saquarema/restaurante-marisco",
+    "name": "Restaurante Marisco",
+    "category": "g",
+    "summary": "Frutos do mar na praça do artesanato.",
+    "sources": [
+      "https://www.turismo.rj.gov.br/cidades/saquarema/"
+    ],
+    "verifiedAt": "2026-12-16",
+    "area": "Centro",
+    "address": "Praça Oscar de Macedo Soares, 35"
+  },
+  {
+    "id": "saquarema/casa-rosario",
+    "name": "Casa Rosario",
+    "category": "g",
+    "summary": "Opção italiana para quem está no Boqueirão.",
+    "sources": [
+      "https://www.turismo.rj.gov.br/cidades/saquarema/"
+    ],
+    "verifiedAt": "2026-12-16",
+    "area": "Boqueirão",
+    "address": "Av. Ministro Salgado Filho, 3616"
+  },
+  {
+    "id": "saquarema/pizzaria-forno-a-lenha",
+    "name": "Pizzaria Forno à Lenha",
+    "category": "g",
+    "summary": "Pizzas e massas para dividir em Itaúna.",
+    "sources": [
+      "https://www.turismo.rj.gov.br/cidades/saquarema/"
+    ],
+    "verifiedAt": "2026-12-16",
+    "area": "Itaúna",
+    "address": "Rua dos Mariscos, 511"
+  },
+  {
+    "id": "saquarema/le-bistro",
+    "name": "Le Bistrô",
+    "category": "g",
+    "summary": "Uma opção para quem procura bacalhau em Itaúna.",
+    "sources": [
+      "https://www.turismo.rj.gov.br/cidades/saquarema/"
+    ],
+    "verifiedAt": "2026-12-16",
+    "area": "Itaúna",
+    "address": "Av. San Raphael, 1134"
+  },
+  {
+    "id": "saquarema/pit-stop-saquarema",
+    "name": "Pit Stop Saquarema",
+    "category": "b",
+    "summary": "Sugestão para um lanche à noite com sanduíches artesanais. Confirme o expediente.",
+    "sources": [
+      "https://www.turismo.rj.gov.br/cidades/saquarema/",
+      "https://saquarematv.com.br/perguntas/onde-sair-a-noite-em-saquarema"
+    ],
+    "verifiedAt": "2026-12-16",
+    "area": "Porto Novo",
+    "address": "Av. Saquarema, 500"
+  },
+  {
+    "id": "saquarema/saqua-beach-hostel",
+    "name": "Saquá Beach Hostel",
+    "category": "h",
+    "summary": "Alternativa de hostel no Boqueirão. Consulte os tipos de quarto.",
+    "sources": [
+      "https://www.turismo.rj.gov.br/cidades/saquarema/"
+    ],
+    "verifiedAt": "2026-12-16",
+    "area": "Boqueirão",
+    "address": "Av. Ministro Salgado Filho, 2616",
+    "phone": "(22) 99923-6284"
+  },
+  {
+    "id": "saquarema/pousada-recanto-do-quati",
+    "name": "Pousada Recanto do Quati",
+    "category": "h",
+    "summary": "Opção para passar a noite na região de Vilatur.",
+    "sources": [
+      "https://www.turismo.rj.gov.br/cidades/saquarema/"
+    ],
+    "verifiedAt": "2026-12-16",
+    "area": "Vilatur",
+    "address": "Rua Praia Recreio dos Bandeirantes, quadra 411, lote 9",
+    "phone": "(21) 97310-0886"
+  },
+  {
+    "id": "saquarema/hotel-fazenda-sitio-nosso-paraiso",
+    "name": "Hotel Fazenda Sítio Nosso Paraíso",
+    "category": "h",
+    "summary": "Para planejar uma estadia na área rural de Rio Seco.",
+    "sources": [
+      "https://www.turismo.rj.gov.br/cidades/saquarema/"
+    ],
+    "verifiedAt": "2026-12-16",
+    "area": "Rio Seco",
+    "address": "Estrada do Rio Seco, 115",
+    "phone": "(22) 99969-1969"
+  },
+  {
+    "id": "saquarema/terminal-rodoviario",
+    "name": "Terminal Rodoviário de Saquarema",
+    "category": "s",
+    "summary": "Confira o desembarque no bilhete. Bacaxá e Saquarema aparecem como destinos distintos na operadora.",
+    "sources": [
+      "https://dos.saquarema.rj.gov.br/wp-content/uploads/2026/11/D.O.S.-2025-8.pdf#page=131"
+    ],
+    "verifiedAt": "2026-12-16",
+    "website": "https://www.autoviacao1001.com.br/"
+  }
+]

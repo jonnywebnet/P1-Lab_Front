@@ -1,467 +1,548 @@
-import { useEffect, useRef, useState } from "react";
+import { Community, Agenda, Services } from "./Community";
+import { useEffect, useState } from "react";
 import {
   Search,
-  Heart,
-  MapPin,
-  Compass,
-  CalendarDays,
   ArrowUpRight,
-  X,
-  Send,
-  Trash2,
-  Plus,
+  MapPin,
+  Heart,
+  Sunset,
+  Waves,
+  Landmark,
+  Trees,
+  Utensils,
+  Music,
+  Bed,
+  ShoppingBag,
+  Bike,
+  Info,
+  CalendarDays,
+  Map as MapIcon,
+  Compass,
+  PenLine,
 } from "lucide-react";
-import { buscarResumoWikipedia } from "./services/api";
 import "@fontsource-variable/plus-jakarta-sans";
-
-import Regional, { Stops } from "./Regional";
-import { places } from "./places";
-const other = [
-  [
-    "rio",
-    "Rio de Janeiro",
-    "Brasil",
-    "Cristo Redentor",
-    "Suba o Corcovado pela manhã e termine o dia no Arpoador.",
-  ],
-  [
-    "paris",
-    "Paris",
-    "França",
-    "Torre Eiffel",
-    "Caminhe pelas margens do Sena até os jardins do Trocadéro.",
-  ],
-  [
-    "toquio",
-    "Tóquio",
-    "Japão",
-    "Shibuya",
-    "Explore as ruas de Shibuya e visite o santuário Meiji.",
-  ],
-  [
-    "roma",
-    "Roma",
-    "Itália",
-    "Coliseu",
-    "Reserve uma manhã para o Coliseu e o Fórum Romano.",
-  ],
-  [
-    "salvador",
-    "Salvador",
-    "Brasil",
-    "Pelourinho (Salvador)",
-    "Comece no Largo do Pelourinho e siga até o Elevador Lacerda.",
-  ],
-  [
-    "porto",
-    "Porto",
-    "Portugal",
-    "Ponte Luís I",
-    "Desça até a Ribeira e atravesse o Douro pela Ponte Luís I.",
-  ],
-].map(([id, name, country, spot, tip]) => ({ id, name, country, spot, tip }));
-const cities = [...places, ...other.map((c) => ({ ...c, stops: undefined }))];
-function photo(id: string) {
-  return "/" + id + (/^\d+$/.test(id) ? ".webp" : ".jpg");
+import { brand } from "./config/brand";
+import {
+  listCities,
+  getCity,
+  getPlace,
+  searchPlaces,
+  cityOf,
+  normalize,
+  route,
+  categories,
+  type City,
+  type Place,
+} from "./services/catalog";
+import { usePlan, type Store } from "./services/storage";
+import Plan, { Add, Like } from "./Plan";
+import MapView from "./MapView";
+const icons: Record<string, typeof Waves> = {
+  p: Waves,
+  c: Landmark,
+  n: Trees,
+  g: Utensils,
+  b: Music,
+  h: Bed,
+  l: ShoppingBag,
+  e: Bike,
+  s: Info,
+};
+const cities = listCities();
+const nav = [
+  ["/explorar", "Explorar", Compass],
+  ["/cidades", "Cidades", MapPin],
+  ["/mapa", "Mapa", MapIcon],
+  ["/favoritos", "Favoritos", Heart],
+  ["/roteiro", "Roteiro", CalendarDays],
+  ["/colaborar", "Colaborar", PenLine],
+] as const;
+function Cover({ c, priority = false }: { c: City; priority?: boolean }) {
+  const [bad, set] = useState(false);
+  return c.cover && !bad ? (
+    <img
+      className="photo"
+      width="900"
+      height="530"
+      loading={priority ? "eager" : "lazy"}
+      src={c.cover.src}
+      alt={"Vista de " + c.name}
+      onError={() => set(true)}
+    />
+  ) : (
+    <div className="drawing">
+      <Sunset size={62} />
+      Ilustração
+    </div>
+  );
 }
-type City = (typeof cities)[number];
-type Trip = { name: string; date: string; note: string };
-type Data = { favorites: string[]; trips: Trip[] };
-const key = "flynow-v1";
-function read(): Data {
-  try {
-    const d = JSON.parse(localStorage.getItem(key) || "null");
-    if (Array.isArray(d?.favorites) && Array.isArray(d.trips)) return d;
-  } catch {
-    /* Storage may be disabled */
-  }
-  return { favorites: [], trips: [] };
-}
-const clean = (s: string) =>
-  s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().trim();
-function Info({ title }: { title: string }) {
-  const [summary, set] = useState("Carregando…");
-  const [attempt, retry] = useState(0);
-  useEffect(() => {
-    const c = new AbortController();
-    const timeout = setTimeout(() => c.abort(), 7000);
-    let active = true;
-    buscarResumoWikipedia(title, c.signal)
-      .then((r) => {
-        if (active)
-          set(
-            r.extract
-              ?.split(/(?<=\.) /)
-              .slice(0, 2)
-              .join(" ") || "",
-          );
-      })
-      .catch(() => {
-        if (active) set("");
-      })
-      .finally(() => clearTimeout(timeout));
-    return () => {
-      active = false;
-      clearTimeout(timeout);
-      c.abort();
-    };
-  }, [title, attempt]);
+function Cities({ s, subset = cities }: { s: Store; subset?: City[] }) {
   return (
-    <section>
-      <h3>{title}</h3>
-      <p>{summary || "Resumo indisponível."}</p>
-      {!summary && (
-        <button
-          onClick={() => {
-            set("Carregando…");
-            retry(attempt + 1);
-          }}
-        >
-          Tentar novamente
-        </button>
-      )}{" "}
-      <a
-        href={"https://pt.wikipedia.org/wiki/" + encodeURIComponent(title)}
-        target="_blank"
-        rel="noreferrer"
-      >
-        Wikipédia ↗
-      </a>
-    </section>
+    <div className="cities">
+      {subset.map((c) => (
+        <article key={c.id}>
+          <a href={"/cidades/" + c.id}>
+            <Cover c={c} />
+            <strong>{c.name} ↗</strong>
+          </a>
+          <Like id={c.id} name={c.name} s={s} />
+        </article>
+      ))}
+    </div>
   );
 }
-function App() {
-  const [local, region] = useState(true);
-  const [data, set] = useState(read);
-  const [warning, warn] = useState(false);
-  const [query, search] = useState("");
-  const [only, favorites] = useState(false);
-  const [city, select] = useState<City>();
-  const [trip, edit] = useState<Trip>();
-  const original = useRef<Trip | undefined>(undefined);
-  const modal = useRef<HTMLDialogElement>(null);
-  const list = useRef<HTMLElement>(null);
-  function save(next: Data) {
-    set(next);
-    try {
-      localStorage.setItem(key, JSON.stringify(next));
-      warn(false);
-    } catch {
-      warn(true);
-    }
-  }
-  function show(c?: City, t?: Trip) {
-    original.current = t;
-    select(c);
-    edit(t);
-    modal.current?.showModal();
-    modal.current?.scrollTo(0, 0);
-  }
-  function filter(value: boolean) {
-    favorites(value);
-    region(true);
-    search("");
-    list.current?.scrollIntoView({ behavior: "smooth" });
-  }
-  const visible = cities.filter(
-    (c) =>
-      (only
-        ? data.favorites.includes(c.id)
-        : query.trim() || local === !!c.stops) &&
-      clean(
-        [c.name, c.country, c.spot, ...(c.stops ? c.stops : [])].join(" "),
-      ).includes(clean(query)),
-  );
+function Home({ s }: { s: Store }) {
   return (
     <>
-      <header>
-        <nav>
-          <a
-            className="logo"
-            href="#inicio"
-            onClick={() => {
-              favorites(false);
-              region(true);
-              search("");
-            }}
-          >
-            <Send fill="currentColor" />
-            Flynow
-          </a>
-          <button
-            className={!only ? "active" : ""}
-            onClick={() => filter(false)}
-          >
-            <Compass />
-            Explorar
-          </button>
-          <button className={only ? "active" : ""} onClick={() => filter(true)}>
-            <Heart />
-            Favoritos
-            {data.favorites.length > 0 ? " · " + data.favorites.length : ""}
-          </button>
-          <button className="blue" onClick={() => show()}>
-            <CalendarDays />
-            Minhas viagens
-          </button>
-        </nav>
-      </header>
-      <main id="inicio">
-        <div className="hero">
-          <div className="wrap">
-            <h1>
-              Explore a
-              <br />
-              <em>Região dos Lagos.</em>
-            </h1>
-            <p>Seis cidades, dezoito paradas e um roteiro do seu jeito.</p>
-            <form
-              className="search"
-              onSubmit={(e) => {
-                e.preventDefault();
-                list.current?.scrollIntoView({ behavior: "smooth" });
-              }}
-            >
-              <MapPin />
-              <input
-                type="search"
-                aria-label="Buscar destinos"
-                placeholder="Busque cidade ou atração"
-                value={query}
-                onChange={(e) => {
-                  search(e.target.value);
-                  favorites(false);
-                  region(true);
-                }}
-              />
-              <button aria-label="Buscar" className="blue">
-                <Search />
-                <span>Buscar</span>
-              </button>
-            </form>
-          </div>
-        </div>
-        <section className="wrap catalog" ref={list} id="destinos">
-          <h2>
-            {only
-              ? "Meus favoritos"
-              : query
-                ? "Resultados da busca"
-                : local
-                  ? "Escolha sua cidade"
-                  : "Outros destinos"}
-          </h2>
-          {warning && (
-            <p role="alert">
-              Armazenamento indisponível. As alterações valem só nesta sessão.
-            </p>
-          )}
-          {!only && !query && (
-            <div className="tabs">
-              <button
-                className={local ? "blue" : ""}
-                onClick={() => region(true)}
-              >
-                Região dos Lagos
-              </button>
-              <button
-                className={!local ? "blue" : ""}
-                onClick={() => region(false)}
-              >
-                Outros destinos
-              </button>
-              <a href="#parceiros">Anunciar ↗</a>
-            </div>
-          )}
-          <div className="grid">
-            {visible.map((c) => {
-              const liked = data.favorites.includes(c.id);
-              return (
-                <article key={c.id}>
-                  <button className="card" onClick={() => show(c)}>
-                    <img src={photo(c.id)} alt="" />
-                    <strong>
-                      {c.name}
-                      <ArrowUpRight />
-                    </strong>
-                    <small>
-                      <MapPin />
-                      {c.stops ? c.spot : c.country}
-                    </small>
-                  </button>
-                  <button
-                    className="heart"
-                    aria-label={"Favoritar " + c.name}
-                    aria-pressed={liked}
-                    onClick={() =>
-                      save({
-                        ...data,
-                        favorites: liked
-                          ? data.favorites.filter((id) => id !== c.id)
-                          : [...data.favorites, c.id],
-                      })
-                    }
-                  >
-                    <Heart fill={liked ? "currentColor" : "none"} />
-                  </button>
-                </article>
-              );
-            })}
-          </div>
-          {!visible.length && (
-            <>
-              <p>
-                {only
-                  ? "Toque no coração de um destino para guardar aqui."
-                  : "Nenhum destino encontrado. Você pode criar uma viagem para qualquer cidade."}
-              </p>
-              <button onClick={() => filter(false)}>
-                Ver todos os destinos
-              </button>{" "}
-              <button
-                className="blue"
-                onClick={() =>
-                  show(undefined, { name: query, date: "", note: "" })
-                }
-              >
-                Criar viagem
-              </button>
-            </>
-          )}
-        </section>
-        <Regional />
-      </main>
-      <footer className="wrap">
-        Flynow · Planos salvos neste navegador{" "}
-        <a href="https://commons.wikimedia.org/wiki/File:Salvadorpelourinho.jpg">
-          Salvador · Andrevruas (redimensionada, CC BY-SA 3.0)
-        </a>
-      </footer>
-      <dialog
-        ref={modal}
-        aria-label="Detalhes e planejamento"
-        onClose={() => {
-          select(undefined);
-          edit(undefined);
-        }}
-      >
-        <button
-          className="close"
-          aria-label="Fechar"
-          onClick={() => modal.current?.close()}
-        >
-          <X />
-        </button>
-        {warning && <p role="alert">Alterações disponíveis só nesta sessão.</p>}
-        {city ? (
-          <>
-            <img src={photo(city.id)} alt="" />
-            <h2>{city.name}</h2>
-            <p>{city.tip}</p>
-            <button
-              className="blue"
-              onClick={() =>
-                show(undefined, {
-                  name: city.name,
-                  date: "",
-                  note: city.stops ? city.stops.join("\n") : "",
-                })
-              }
-            >
-              <Plus />
-              Planejar viagem
-            </button>
-            <Stops id={city.id} />
-            <Info key={city.id} title={city.name} />
-            {!city.stops && <Info key={city.spot} title={city.spot} />}
-          </>
-        ) : trip ? (
+      <section className="hero">
+        <Cover c={cities[0]} priority />
+        <div>
+          <small>RIO DE JANEIRO · BRASIL</small>
+          <h1>Região dos Lagos</h1>
+          <p>
+            Da primeira praia ao último passeio, monte seu roteiro por sete
+            cidades.
+          </p>
           <form
+            className="search"
+            action="/explorar"
             onSubmit={(e) => {
               e.preventDefault();
-              if (!trip.name.trim()) return;
-              save({
-                ...data,
-                trips: [
-                  ...data.trips.filter((t) => t !== original.current),
-                  { ...trip, name: trip.name.trim() },
-                ].sort((a, b) => (a.date || "z").localeCompare(b.date || "z")),
-              });
-              show();
+              history.pushState(
+                { from: true },
+                "",
+                "/explorar?q=" +
+                  encodeURIComponent(
+                    String(new FormData(e.currentTarget).get("q")),
+                  ),
+              );
+              window.dispatchEvent(new PopStateEvent("popstate"));
+              window.scrollTo(0, 0);
             }}
           >
-            <h2>Planejar viagem</h2>
-            <label>
-              Destino
-              <input
-                required
-                maxLength={90}
-                value={trip.name}
-                onChange={(e) => edit({ ...trip, name: e.target.value })}
-              />
-            </label>
-            <label>
-              Data de partida
-              <input
-                type="date"
-                value={trip.date}
-                onChange={(e) => edit({ ...trip, date: e.target.value })}
-              />
-            </label>
-            <label>
-              Anotações
-              <textarea
-                rows={4}
-                value={trip.note}
-                onChange={(e) => edit({ ...trip, note: e.target.value })}
-              />
-            </label>
-            <button className="blue" disabled={!trip.name.trim()}>
-              Salvar viagem
-            </button>{" "}
-            <button type="button" onClick={() => show()}>
-              Cancelar
-            </button>
+            <Search />
+            <input
+              name="q"
+              aria-label="Buscar no guia"
+              placeholder="Praia, bairro ou cidade…"
+            />
+            <button>Buscar</button>
           </form>
-        ) : (
-          <>
-            <h2>Minhas viagens</h2>
-            <p>
-              {data.trips.length
-                ? "Seus planos ficam salvos neste navegador."
-                : "Crie seu primeiro plano com destino, data e anotações."}
-            </p>
-            <button
-              className="blue"
-              onClick={() => show(undefined, { name: "", date: "", note: "" })}
-            >
-              <Plus />
-              Nova viagem
-            </button>
-            {data.trips.map((t, i) => (
-              <section key={i}>
-                <h3>{t.name}</h3>
-                {t.date.split("-").reverse().join("/") || "Sem data"}
-                <p>{t.note}</p>
-                <button onClick={() => show(undefined, t)}>Editar</button>
-                <button
-                  onClick={() => {
-                    if (confirm("Excluir viagem para " + t.name + "?"))
-                      save({
-                        ...data,
-                        trips: data.trips.filter((v) => v !== t),
-                      });
-                  }}
-                >
-                  <Trash2 />
-                  Excluir
-                </button>
-              </section>
-            ))}
-          </>
-        )}
-      </dialog>
+          <a href="/cidades/saquarema">
+            Conheça Saquarema <ArrowUpRight />
+          </a>
+        </div>
+      </section>
+      <h2>O que você quer fazer?</h2>
+      <div className="chips">
+        {Object.entries(categories).map(([id, name]) => {
+          const Icon = icons[id] || Info;
+          return (
+            <a key={id} href={"/explorar?categoria=" + id}>
+              <Icon />
+              {name}
+            </a>
+          );
+        })}
+        <a href="/agenda">
+          <CalendarDays />
+          Eventos
+        </a>
+      </div>
+      <h2>Escolha uma cidade</h2>
+      <Cities s={s} />
+      <section className="panel">
+        <h2>Vai passar o feriado?</h2>
+        <p>
+          Uma ideia para Saquarema é combinar a Praia da Vila com o passeio a pé
+          até a igreja. Se chover, confira a agenda do Teatro Mário Lago.
+        </p>
+        <div className="row">
+          <a href="/explorar?categoria=h">Onde dormir</a>
+          <a href="/explorar?categoria=g">Onde comer</a>
+          <a href="/explorar?q=teatro">Dias de chuva</a>
+          <a href="/explorar?q=agendamento">Com agendamento</a>
+        </div>
+      </section>
     </>
   );
 }
-export default App;
+function Card({ p, s }: { p: Place; s: Store }) {
+  const Icon = icons[p.category] || Info,
+    c = cityOf(p);
+  return (
+    <article className={"card " + p.category}>
+      <div className="row">
+        <span
+          className="illustration"
+          role="img"
+          aria-label="Ícone ilustrativo"
+        >
+          <Icon />
+        </span>
+        <small>{categories[p.category]}</small>
+        <Like id={p.id} name={p.name} s={s} />
+      </div>
+      <h3>
+        <a href={"/cidades/" + p.id}>{p.name} ↗</a>
+      </h3>
+      <small>
+        {c.name}
+        {p.area ? " · " + p.area : ""}
+      </small>
+      <p>{p.summary}</p>
+      <div className="row">
+        <a href={"/cidades/" + p.id}>Ver detalhes</a>
+        <a href={route(c, p)}>
+          <MapPin />
+          Como chegar
+        </a>
+      </div>
+    </article>
+  );
+}
+function Intro({ city: c, s }: { city: City; s: Store }) {
+  return (
+    <section className="intro">
+      <Cover c={c} priority />
+      <div>
+        <div className="row">
+          <h1>{c.name}</h1>
+          <Like id={c.id} name={c.name} s={s} />
+        </div>
+        <p>{c.summary}</p>
+        <div className="row">
+          <a href={route(c)}>Como chegar ↗</a>
+          <a href={"/mapa?cidade=" + c.id}>Mapa</a>
+          <a href={c.source}>Turismo RJ ↗</a>
+        </div>
+        {c.cover && (
+          <p className="credits">
+            Foto recortada · <a href={c.cover.source}>{c.cover.author}</a> ·{" "}
+            <a
+              href={
+                "https://creativecommons.org/licenses/" + c.cover.license + "/"
+              }
+            >
+              CC {c.cover.license.toUpperCase()}
+            </a>
+          </p>
+        )}
+      </div>
+    </section>
+  );
+}
+function Browse({
+  city,
+  s,
+  map,
+  fav,
+}: {
+  city?: City;
+  s: Store;
+  map: boolean;
+  fav: boolean;
+}) {
+  const [params, set] = useState(() => new URLSearchParams(location.search));
+  const q = params.get("q") || "",
+    cat = params.get("categoria") || "",
+    where = city?.id || params.get("cidade") || "";
+  const update = (key = "", value = "") => {
+    const next = new URLSearchParams(key ? params : undefined);
+    if (value) next.set(key, value);
+    else next.delete(key);
+    if (key !== "limite") next.delete("limite");
+    history.replaceState(
+      history.state,
+      "",
+      location.pathname + (next.size ? "?" + next : ""),
+    );
+    set(next);
+  };
+  const items = searchPlaces(q, where, cat).filter(
+    (p) => !fav || s.favorites.includes(p.id),
+  );
+  const saved = cities.filter(
+    (c) =>
+      s.favorites.includes(c.id) &&
+      (!where || where === c.id) &&
+      !cat &&
+      normalize(c.name).includes(normalize(q)),
+  );
+  const limit = Math.max(12, Number(params.get("limite")) || 12);
+  return (
+    <>
+      {city ? (
+        <>
+          <Intro city={city} s={s} />
+          <Services city={city} />
+        </>
+      ) : (
+        <h1>
+          {map ? "Mapa da região" : fav ? "Favoritos" : "Explorar a região"}
+        </h1>
+      )}
+      {fav && (
+        <>
+          <p>Seus favoritos ficam apenas neste navegador.</p>
+          <Cities subset={saved} s={s} />
+        </>
+      )}
+      <div className="filters">
+        <label>
+          Buscar
+          <input
+            type="search"
+            placeholder="Nome, bairro, assunto…"
+            value={q}
+            onChange={(e) => update("q", e.target.value)}
+          />
+        </label>
+        {!city && (
+          <label>
+            Cidade
+            <select
+              value={where}
+              onChange={(e) => update("cidade", e.target.value)}
+            >
+              <option value="">Todas as cidades</option>
+              {cities.map((c) => (
+                <option key={c.id} value={c.id}>
+                  {c.name}
+                </option>
+              ))}
+            </select>
+          </label>
+        )}
+        <label>
+          Interesse
+          <select
+            value={cat}
+            onChange={(e) => update("categoria", e.target.value)}
+          >
+            <option value="">Todas as categorias</option>
+            {Object.entries(categories).map(([k, v]) => (
+              <option key={k} value={k}>
+                {v}
+              </option>
+            ))}
+          </select>
+        </label>
+        <button className="plain" onClick={() => update()}>
+          Limpar filtros
+        </button>
+      </div>
+      {map && <MapView places={items} />}
+      <div className="row">
+        <h2 aria-live="polite">
+          {items.length === 1 ? "1 local" : items.length + " locais"}
+        </h2>
+        {!map && !fav && (
+          <a
+            href={
+              "/mapa?" +
+              new URLSearchParams({ cidade: where, categoria: cat, q })
+            }
+          >
+            <MapIcon />
+            Ver mapa
+          </a>
+        )}
+      </div>
+      {!items.length && (
+        <p>
+          {fav
+            ? "Nenhum local salvo com esses filtros."
+            : "Ainda não há fichas para esta seleção."}{" "}
+          <a href="/explorar">Explorar tudo</a>
+        </p>
+      )}
+      <div className="cards">
+        {items.slice(0, limit).map((p) => (
+          <Card p={p} s={s} key={p.id} />
+        ))}
+      </div>
+      {items.length > limit && (
+        <button
+          className="more"
+          onClick={() => update("limite", String(limit + 12))}
+        >
+          Mostrar mais locais
+        </button>
+      )}
+    </>
+  );
+}
+function Detail({ p, s }: { p: Place; s: Store }) {
+  const c = cityOf(p);
+  return (
+    <section className="detail">
+      <div className="row">
+        {history.state?.from && (
+          <button className="plain" onClick={() => history.back()}>
+            ← Voltar
+          </button>
+        )}
+        <a href={"/cidades/" + c.id}>{c.name}</a> / {categories[p.category]}
+      </div>
+      <div className="row">
+        <h1>{p.name}</h1>
+        <Like s={s} id={p.id} name={p.name} />
+      </div>
+      <p>{p.summary}</p>
+      <p>{[p.address, p.area, c.name, "RJ"].filter(Boolean).join(" · ")}</p>
+      <div className="row">
+        <a className="btn" href={route(c, p)}>
+          <MapPin />
+          Como chegar ↗
+        </a>
+        {p.coords && (
+          <a href={"/mapa?" + new URLSearchParams({ cidade: c.id, q: p.name })}>
+            Ver marcador
+          </a>
+        )}
+        {p.website && <a href={p.website}>Site ↗</a>}
+        {p.phone && (
+          <a href={"tel:+55" + p.phone.replace(/\D/g, "")}>{p.phone}</a>
+        )}
+      </div>
+      <p>
+        Confira o destino sugerido no mapa e confirme horários e condições de
+        visita antes de sair.
+      </p>
+      <div className="panel">
+        <h2>Meu roteiro</h2>
+        <Add p={p} s={s} />
+      </div>
+      <h3>Fontes · revisão de {p.verifiedAt.split("-").reverse().join("/")}</h3>
+      {p.sources.map((src, i) => (
+        <p key={src}>
+          <a href={src}>
+            {i + 1}. {new URL(src).hostname} ↗
+          </a>
+        </p>
+      ))}
+      <a href={"/colaborar?local=" + p.id}>Sugerir correção</a>
+    </section>
+  );
+}
+export default function App() {
+  const s = usePlan();
+  const [{ url, revision }, navigate] = useState({
+    url: location.href,
+    revision: 0,
+  });
+  useEffect(() => {
+    const back = () =>
+      navigate((prev) => ({ url: location.href, revision: prev.revision + 1 }));
+    function click(e: MouseEvent) {
+      const a = e.target instanceof Element ? e.target.closest("a") : null;
+      if (
+        !a ||
+        a.origin !== location.origin ||
+        a.target ||
+        a.download ||
+        e.defaultPrevented ||
+        e.button ||
+        e.ctrlKey ||
+        e.metaKey ||
+        e.shiftKey ||
+        e.altKey ||
+        a.hash
+      )
+        return;
+      e.preventDefault();
+      history.pushState({ from: true }, "", a.href);
+      back();
+      window.scrollTo(0, 0);
+    }
+    window.addEventListener("popstate", back);
+    document.addEventListener("click", click);
+    return () => {
+      window.removeEventListener("popstate", back);
+      document.removeEventListener("click", click);
+    };
+  }, []);
+  const path = new URL(url).pathname.replace(/\/+$/, "") || "/";
+  const id = path.startsWith("/cidades/") ? path.slice(9) : "";
+  const city = getCity(id),
+    place = getPlace(id);
+  useEffect(() => {
+    const title = document.querySelector("h1")?.textContent || brand.title;
+    document.title = title + " · " + brand.name;
+    document
+      .querySelector("meta[name=description]")
+      ?.setAttribute(
+        "content",
+        place?.summary || city?.summary || title + " · " + brand.description,
+      );
+    document.querySelector("main")?.focus({ preventScroll: true });
+  }, [url, city, place]);
+  return (
+    <>
+      <header>
+        <div className="wrap">
+          <a className="logo" href="/">
+            <img width="36" height="36" src={brand.icon} alt="" />
+            {brand.name}
+          </a>
+          <nav>
+            {nav.map(([href, name, Icon]) => (
+              <a
+                href={href}
+                key={href}
+                aria-current={path === href ? "page" : undefined}
+              >
+                <Icon />
+                {name}
+              </a>
+            ))}
+          </nav>
+        </div>
+      </header>
+      <main className="wrap" tabIndex={-1}>
+        {s.warning && (
+          <p role="alert">
+            Não foi possível ler ou salvar os dados locais. Exporte suas
+            alterações antes de sair.
+          </p>
+        )}
+        <div key={revision}>
+          {path === "/" ? (
+            <Home s={s} />
+          ) : path === "/cidades" ? (
+            <>
+              <h1>Cidades</h1>
+              <Cities s={s} />
+            </>
+          ) : place ? (
+            <Detail p={place} s={s} />
+          ) : city || ["/explorar", "/mapa", "/favoritos"].includes(path) ? (
+            <Browse
+              city={city}
+              map={path === "/mapa"}
+              fav={path === "/favoritos"}
+              s={s}
+            />
+          ) : path === "/agenda" ? (
+            <Agenda />
+          ) : path === "/colaborar" ? (
+            <Community s={s} />
+          ) : path === "/roteiro" ? (
+            <Plan s={s} />
+          ) : (
+            <>
+              <h1>404 · Página não encontrada</h1>
+              <a href="/cidades">Ver cidades</a>
+            </>
+          )}
+        </div>
+      </main>
+      <footer className="wrap">
+        Guia independente da Região dos Lagos · Beta{" "}
+        <a href="/cidades/saquarema">Crédito da capa</a>{" "}
+        <a href="/cidades">Cidades</a> <a href="/agenda">Agenda</a>
+      </footer>
+    </>
+  );
+}

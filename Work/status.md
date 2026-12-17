@@ -1,0 +1,10 @@
+# Registro por commit (ver git log -- Work/status.md)
+1. Auditoria da base ca00186 concluída. Lint e build OK. Segue pesquisa. Sem bloqueio de implementação.
+2a. Base 33bdd44. Piloto com 40 IDs únicos, 9 categorias. Continuar inventário regional.
+2b. Piloto f229a1d. Sete inventários gerados com unicidade por arquivo e créditos verificados. Próximo passo é validar relacionamentos e estruturar serviço.
+3. Inventários 0f8d9ec. Contrato, serviços e validação pré-build. Django manage.py test passou (1 teste em banco temporário destruído). Natal de Luz confirmado para 01–31/12/2026 no detalhe municipal. Integrar interface em seguida.
+4. Estrutura 8c36114. Rotas, busca, mapa sob demanda, favoritos e roteiro integrados. Lint e build OK. Validar navegador após instalar binário funcional, integrar colaboração e agenda.
+5. Base fcc9726. Agenda, serviços e contribuição local disponíveis. Lint/build OK. Chromium 360 px confirmou retorno, agenda, geração de correção e ajuste do botão Buscar. Segue bateria completa.
+6a. Base f88d782. Teste Chromium completo passou nas cinco larguras e 143 fichas. Adicionados terminais, gastronomia, feira e 8º marcador. Confirmar tiles externos, revisão final e PR.
+6b. Base a8f977d. Corrigida hierarquia na agenda. axe sem violações nas nove telas amostradas. Lint, build, Playwright e mapa externo via proxy passaram. Próximo passo é documentar e verificar PR.
+6c. Código aprovado em 146c610. PR #1 aberto sem conflito na base ca00186. Manual, relatório, limitação de cobertura e evidências registrados. Conferir resultado do PR e deploy. Próxima rodada editorial em pesquisa/pendencias.md.
