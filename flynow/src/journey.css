@@ -223,8 +223,7 @@
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .caption,
-  .journal {
+  .caption {
     animation: arrive 0.45s ease-out;
   }
   .frame img {
@@ -235,7 +234,6 @@
   }
   @keyframes arrive {
     from {
-      opacity: 0;
       transform: translateY(8px);
     }
   }
@@ -243,5 +241,81 @@
 @media (prefers-reduced-motion: reduce) {
   .frame {
     transition: none;
+  }
+}
+.thumbnail {
+  display: block;
+  margin: -19px -19px 15px;
+}
+.thumbnail .scene {
+  aspect-ratio: 2.35;
+}
+.thumbnail img,
+.nextCity img {
+  transition: transform 0.45s ease;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .thumbnail:hover img,
+  .nextCity:hover img {
+    transform: scale(1.06);
+  }
+}
+.mast .scene span,
+.nextCity .scene span,
+.feature .scene span {
+  top: auto;
+  bottom: 12px;
+}
+.mast,
+.nextCity {
+  padding-bottom: 44px;
+}
+.feature .scene span {
+  bottom: auto;
+  top: 12px;
+}
+.cities .scene span {
+  right: auto;
+  left: 12px;
+}
+.detail .row:empty {
+  display: none;
+}
+.detail .row:has(strong) {
+  justify-content: space-between;
+}
+.mast:before,
+.nextCity:before {
+  display: none;
+}
+.mast .scene:after,
+.nextCity .scene:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, #031428bf, transparent),
+    linear-gradient(0deg, #031428b5, transparent);
+}
+.scene span {
+  background: #071832;
+}
+.mast + .topics {
+  margin-bottom: 12px;
+}
+@media (max-width: 760px) {
+  .mast {
+    min-height: 140px;
+  }
+  .mast + .topics {
+    margin-top: 10px;
+  }
+  .mast + .topics a {
+    min-height: 60px;
+    gap: 4px;
+  }
+  .mast + .topics svg {
+    width: 19px;
+    height: 19px;
   }
 }

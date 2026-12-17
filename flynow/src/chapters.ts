@@ -1,11 +1,18 @@
 import { Waves, Utensils, Bed, CalendarDays, Map, Info } from "lucide-react";
 export const chapters = [
+  {
+    key: "noite",
+    title: "Vida noturna",
+    Icon: Utensils,
+    codes: "b",
+    picture: 4,
+  },
   { key: "turismo", title: "Turismo", Icon: Waves, codes: "pcne", picture: 0 },
   {
     key: "restaurantes",
     title: "Restaurantes",
     Icon: Utensils,
-    codes: "gb",
+    codes: "g",
     picture: 1,
   },
   { key: "hospedagem", title: "Hospedagem", Icon: Bed, codes: "h", picture: 2 },

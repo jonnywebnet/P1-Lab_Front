@@ -1,3 +1,4 @@
+import Mast from "./Mast";
 import { useState } from "react";
 import {
   categories,
@@ -17,7 +18,7 @@ export function Agenda({ city }: { city?: City }) {
   const events = listEvents(where, date);
   return (
     <section>
-      {!city && <h1>Agenda regional</h1>}
+      {!city && <Mast title="Agenda regional" picture={4} />}
       <div className="row">
         {!city && (
           <label>
@@ -196,7 +197,10 @@ export function Community({ s }: { s: Store }) {
   }
   return (
     <section className="detail">
-      <h1>{p ? "Corrigir informação" : "Sugerir um lugar"}</h1>
+      <Mast
+        title={p ? "Corrigir informação" : "Sugerir um lugar"}
+        picture={8}
+      />
       <p>
         O rascunho fica neste navegador. Gere o arquivo e encaminhe ao
         responsável pelo canal combinado. Nada é enviado ou publicado

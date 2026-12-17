@@ -1,5 +1,6 @@
-import { Story, Topics, Scene } from "./Journey";
-import { chapters } from "./chapters";
+import Mast, { Scene } from "./Mast";
+import { Story, Topics } from "./Journey";
+import { chapters, sectionFor } from "./chapters";
 import { Community, Agenda, Services } from "./Community";
 import { useEffect, useState } from "react";
 import {
@@ -200,11 +201,32 @@ function Home({ s }: { s: Store }) {
     </>
   );
 }
+function pictureFor(p: Place) {
+  const images: Record<string, number> = {
+    p: /lagoa|laguna/i.test(p.name) ? 5 : 0,
+    c: 6,
+    e: 3,
+    n: 5,
+    g: 1,
+    h: 2,
+    l: 8,
+    b: 4,
+    s: 7,
+  };
+  return images[p.category];
+}
 function Card({ p, s }: { p: Place; s: Store }) {
   const Icon = icons[p.category] || Info,
     c = cityOf(p);
   return (
     <article className={"card " + p.category}>
+      <a
+        className="thumbnail"
+        aria-label={"Ilustração · Conhecer " + p.name}
+        href={"/cidades/" + p.id}
+      >
+        <Scene picture={pictureFor(p)} />
+      </a>
       <div className="row">
         <span
           className="illustration"
@@ -226,10 +248,7 @@ function Card({ p, s }: { p: Place; s: Store }) {
       <p>{p.summary}</p>
       <div className="row">
         <a href={"/cidades/" + p.id}>Ver detalhes</a>
-        <a href={route(c, p)}>
-          <MapPin />
-          Como chegar
-        </a>
+        <a href={"/cidades/" + c.id}>{c.name}</a>
       </div>
     </article>
   );
@@ -245,17 +264,26 @@ function Browse({
   map: boolean;
   fav: boolean;
 }) {
+  const [expanded, expand] = useState(false);
   const [params, set] = useState(() => new URLSearchParams(location.search));
   const q = params.get("q") || "",
     cat = params.get("categoria") || "",
     where = city?.id || params.get("cidade") || "";
-  const theme = city
-    ? chapters.find((t) => t.key === params.get("tema"))
-    : undefined;
+  const theme =
+    city || map
+      ? chapters.find(
+          (t) =>
+            t.key === params.get("tema") &&
+            t.key !== "mapa" &&
+            (!map || !!t.codes),
+        )
+      : undefined;
+
   if (city && !theme && !cat && !q) return <Story city={city} s={s} />;
   const update = (key = "", value = "") => {
     const next = new URLSearchParams(key ? params : undefined);
-    if (theme) next.set("tema", theme.key);
+    if (theme && !map) next.set("tema", theme.key);
+    if (map && key === "categoria") next.delete("tema");
     if (value) next.set(key, value);
     else next.delete(key);
     if (key !== "limite") next.delete("limite");
@@ -278,6 +306,11 @@ function Browse({
       !cat &&
       normalize(c.name).includes(normalize(q)),
   );
+  const matches = cities.filter(
+    (c) =>
+      normalize(c.name).includes(normalize(q)) && (!where || where === c.id),
+  );
+  const discovery = !map && !city && !fav && !cat && matches.length > 0;
   const limit = Math.max(12, Number(params.get("limite")) || 12);
   return (
     <>
@@ -297,9 +330,17 @@ function Browse({
           {theme?.key === "servicos" && <Services city={city} />}
         </>
       ) : (
-        <h1>
-          {map ? "Mapa da região" : fav ? "Favoritos" : "Explorar a região"}
-        </h1>
+        <>
+          <Mast
+            title={
+              map ? "Mapa da região" : fav ? "Favoritos" : "Explorar a região"
+            }
+            picture={map ? 7 : fav ? 5 : (sectionFor(cat)?.picture ?? 3)}
+          />
+          {map && getCity(where) && (
+            <a href={"/cidades/" + where}>‹ {getCity(where)?.name}</a>
+          )}
+        </>
       )}
       {theme?.key === "agenda" ? (
         <Agenda city={city} />
@@ -311,90 +352,127 @@ function Browse({
               <Cities subset={saved} s={s} />
             </>
           )}
-          <div className="filters">
-            <label>
-              Buscar
-              <input
-                type="search"
-                placeholder="Nome, bairro, assunto…"
-                value={q}
-                onChange={(e) => update("q", e.target.value)}
-              />
-            </label>
-            {!city && (
+          {city && (
+            <div className="row">
+              <button
+                className="plain"
+                aria-expanded={expanded}
+                onClick={() => expand(!expanded)}
+              >
+                <Search /> Buscar e filtrar
+              </button>
+              {theme?.key === "restaurantes" &&
+                searchPlaces("", city.id, "b").length > 0 && (
+                  <a href={"/cidades/" + city.id + "?tema=noite"}>
+                    Vida noturna →
+                  </a>
+                )}
+            </div>
+          )}
+          {(!city || expanded) && (
+            <div className="filters">
               <label>
-                Cidade
-                <select
-                  value={where}
-                  onChange={(e) => update("cidade", e.target.value)}
-                >
-                  <option value="">Todas as cidades</option>
-                  {cities.map((c) => (
-                    <option key={c.id} value={c.id}>
-                      {c.name}
-                    </option>
-                  ))}
-                </select>
+                Buscar
+                <input
+                  type="search"
+                  placeholder="Nome, bairro, assunto…"
+                  value={q}
+                  onChange={(e) => update("q", e.target.value)}
+                />
               </label>
-            )}
-            <label>
-              Interesse
-              <select
-                value={cat}
-                onChange={(e) => update("categoria", e.target.value)}
-              >
-                <option value="">Todas as categorias</option>
-                {Object.entries(categories)
-                  .filter(([k]) => !theme || theme.codes.includes(k))
-                  .map(([k, v]) => (
-                    <option key={k} value={k}>
-                      {v}
-                    </option>
-                  ))}
-              </select>
-            </label>
-            <button className="plain" onClick={() => update()}>
-              Limpar filtros
-            </button>
-          </div>
-          {map && <MapView places={items} />}
-          <div className="row">
-            <h2 aria-live="polite">
-              {items.length === 1 ? "1 local" : items.length + " locais"}
-            </h2>
-            {!map && !fav && (
-              <a
-                href={
-                  "/mapa?" +
-                  new URLSearchParams({ cidade: where, categoria: cat, q })
-                }
-              >
-                <MapIcon />
-                Ver mapa
-              </a>
-            )}
-          </div>
-          {!items.length && (
-            <p>
-              {fav
-                ? "Nenhum local salvo com esses filtros."
-                : "Ainda não há fichas para esta seleção."}{" "}
-              <a href="/explorar">Explorar tudo</a>
-            </p>
+              {!city && (
+                <label>
+                  Cidade
+                  <select
+                    value={where}
+                    onChange={(e) => update("cidade", e.target.value)}
+                  >
+                    <option value="">Todas as cidades</option>
+                    {cities.map((c) => (
+                      <option key={c.id} value={c.id}>
+                        {c.name}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              )}
+              {(!theme || theme.codes.length > 1) && (
+                <label>
+                  Interesse
+                  <select
+                    value={cat}
+                    onChange={(e) => update("categoria", e.target.value)}
+                  >
+                    <option value="">Todas as categorias</option>
+                    {Object.entries(categories)
+                      .filter(([k]) => !theme || theme.codes.includes(k))
+                      .map(([k, v]) => (
+                        <option key={k} value={k}>
+                          {v}
+                        </option>
+                      ))}
+                  </select>
+                </label>
+              )}
+              <button className="plain" onClick={() => update()}>
+                Limpar filtros
+              </button>
+            </div>
           )}
-          <div className="cards">
-            {items.slice(0, limit).map((p) => (
-              <Card p={p} s={s} key={p.id} />
-            ))}
-          </div>
-          {items.length > limit && (
-            <button
-              className="more"
-              onClick={() => update("limite", String(limit + 12))}
-            >
-              Mostrar mais locais
-            </button>
-          )}
+          {discovery ? (
+            <>
+              <h2>{q || where ? "Conheça a cidade" : "Por onde começar?"}</h2>
+              <Cities s={s} subset={matches} />
+            </>
+          ) : null}
+          {!discovery ||
+          (q && !matches.some((c) => normalize(c.name) === normalize(q))) ? (
+            <>
+              {map && <MapView places={items} />}
+              <div className="row">
+                <h2 aria-live="polite">
+                  {items.length === 1 ? "1 local" : items.length + " locais"}
+                </h2>
+                {!map && !fav && (
+                  <a
+                    href={
+                      "/mapa?" +
+                      new URLSearchParams({
+                        cidade: where,
+                        categoria: cat,
+                        q,
+                        tema: theme?.key || "",
+                      })
+                    }
+                  >
+                    <MapIcon />
+                    Ver mapa
+                  </a>
+                )}
+              </div>
+              {!items.length && (
+                <p>
+                  {fav
+                    ? "Nenhum local salvo com esses filtros."
+                    : "Ainda não há fichas para esta seleção."}{" "}
+                  <a href="/explorar">Explorar tudo</a>
+                </p>
+              )}
+              <div className="cards">
+                {items.slice(0, limit).map((p) => (
+                  <Card p={p} s={s} key={p.id} />
+                ))}
+              </div>
+              {items.length > limit && (
+                <button
+                  className="more"
+                  onClick={() => update("limite", String(limit + 12))}
+                >
+                  Mostrar mais locais
+                </button>
+              )}
+            </>
+          ) : null}
         </>
       )}
     </>
@@ -402,6 +480,7 @@ function Browse({
 }
 function Detail({ p, s }: { p: Place; s: Store }) {
   const c = cityOf(p);
+  const chapter = sectionFor(p.category)!;
   return (
     <section className="detail">
       <div className="row">
@@ -410,27 +489,23 @@ function Detail({ p, s }: { p: Place; s: Store }) {
             ← Voltar
           </button>
         )}
-        <a href={"/cidades/" + c.id}>{c.name}</a> / {categories[p.category]}
+        <a href={"/cidades/" + c.id}>{c.name}</a> /{" "}
+        <a href={"/cidades/" + c.id + "?tema=" + chapter.key}>
+          {chapter.title}
+        </a>
       </div>
+      <Mast title={p.name} picture={pictureFor(p)} />
       <div className="row">
-        <h1>{p.name}</h1>
+        <strong>{categories[p.category]}</strong>
         <Like s={s} id={p.id} name={p.name} />
       </div>
       <p>{p.summary}</p>
       <p>{[p.address, p.area, c.name, "RJ"].filter(Boolean).join(" · ")}</p>
       <div className="row">
-        <a className="btn" href={route(c, p)}>
-          <MapPin />
-          Como chegar ↗
-        </a>
         {p.coords && (
           <a href={"/mapa?" + new URLSearchParams({ cidade: c.id, q: p.name })}>
             Ver marcador
           </a>
-        )}
-        {p.website && <a href={p.website}>Site ↗</a>}
-        {p.phone && (
-          <a href={"tel:+55" + p.phone.replace(/\D/g, "")}>{p.phone}</a>
         )}
       </div>
       <p>
@@ -441,15 +516,42 @@ function Detail({ p, s }: { p: Place; s: Store }) {
         <h2>Meu roteiro</h2>
         <Add p={p} s={s} />
       </div>
-      <h3>Fontes · revisão de {p.verifiedAt.split("-").reverse().join("/")}</h3>
-      {p.sources.map((src, i) => (
-        <p key={src}>
-          <a href={src}>
-            {i + 1}. {new URL(src).hostname} ↗
+      <details className="credit">
+        <summary>Como chegar e contatos externos</summary>
+        <div className="row">
+          <a
+            target="_blank"
+            rel="noreferrer"
+            className="btn"
+            href={route(c, p)}
+          >
+            Abrir Google Maps ↗
           </a>
-        </p>
-      ))}
+          {p.website && (
+            <a target="_blank" rel="noreferrer" href={p.website}>
+              Site ↗
+            </a>
+          )}
+          {p.phone && (
+            <a href={"tel:+55" + p.phone.replace(/\D/g, "")}>{p.phone}</a>
+          )}
+        </div>
+      </details>
+      <details className="credit">
+        <summary>
+          Fontes · revisão de {p.verifiedAt.split("-").reverse().join("/")}
+        </summary>
+        {p.sources.map((src, i) => (
+          <p key={src}>
+            <a target="_blank" rel="noreferrer" href={src}>
+              {i + 1}. {new URL(src).hostname} ↗
+            </a>
+          </p>
+        ))}
+      </details>
       <a href={"/colaborar?local=" + p.id}>Sugerir correção</a>
+      <h2>Continue em {c.name}</h2>
+      <Topics city={c} />
     </section>
   );
 }
@@ -566,7 +668,7 @@ export default function App() {
             <Plan s={s} />
           ) : (
             <>
-              <h1>404 · Página não encontrada</h1>
+              <Mast title="404 · Página não encontrada" picture={7} />
               <a href="/cidades">Ver cidades</a>
             </>
           )}

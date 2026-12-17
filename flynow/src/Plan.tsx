@@ -1,3 +1,4 @@
+import Mast from "./Mast";
 import { ArrowUp, ArrowDown, Trash2, Heart } from "lucide-react";
 import { download, type Store, type Stop } from "./services/storage";
 import { cityOf, getPlace, today, type Place } from "./services/catalog";
@@ -60,7 +61,7 @@ export default function Plan({ s }: { s: Store }) {
   }
   return (
     <>
-      <h1>Meu roteiro</h1>
+      <Mast title="Meu roteiro" picture={7} />
       <p>
         Salvo apenas neste navegador, sem sincronização. A ordem é sua. Exporte
         antes de limpar os dados.

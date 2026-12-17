@@ -18,43 +18,26 @@ import { Like } from "./Plan";
 import { chapters, stories } from "./chapters";
 import "./journey.css";
 
-export function Scene({
-  city,
-  picture = 5,
-}: {
-  city?: City;
-  picture?: number;
-}) {
-  return (
-    <div className="scene">
-      {city?.cover ? (
-        <img src={city.cover.src} alt={"Vista de " + city.name} />
-      ) : (
-        <>
-          <img src={"/temas/" + picture + ".webp"} alt="" />
-          <span>Ilustração</span>
-        </>
-      )}
-    </div>
-  );
-}
+import { Scene } from "./Mast";
 export function Topics({ city, active }: { city: City; active?: string }) {
   return (
     <div className="topics">
-      {chapters.map(({ key, title, Icon }) => (
-        <a
-          key={key}
-          aria-current={active === key ? "page" : undefined}
-          href={
-            key === "mapa"
-              ? "/mapa?cidade=" + city.id
-              : "/cidades/" + city.id + "?tema=" + key
-          }
-        >
-          <Icon />
-          {title}
-        </a>
-      ))}
+      {chapters
+        .filter((t) => t.key !== "noite")
+        .map(({ key, title, Icon }) => (
+          <a
+            key={key}
+            aria-current={active === key ? "page" : undefined}
+            href={
+              key === "mapa"
+                ? "/mapa?cidade=" + city.id
+                : "/cidades/" + city.id + "?tema=" + key
+            }
+          >
+            <Icon />
+            {title}
+          </a>
+        ))}
     </div>
   );
 }
@@ -94,7 +77,8 @@ export function Story({ city: c, s }: { city: City; s: Store }) {
   const [tag, heading, first, one, second, last, two] = stories[c.id];
   const places = searchPlaces("", c.id);
   const link = (name: string) =>
-    "/cidades/" + places.find((p) => p.name === name)!.id;
+    "/cidades/" +
+    (places.find((p) => p.name === name)?.id ?? c.id + "?tema=turismo");
   const base = "/cidades/" + c.id;
   const event = listEvents(c.id)[0];
   const slides = [
