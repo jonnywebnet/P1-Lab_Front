@@ -7,3 +7,4 @@
 5. Base fcc9726. Agenda, serviços e contribuição local disponíveis. Lint/build OK. Chromium 360 px confirmou retorno, agenda, geração de correção e ajuste do botão Buscar. Segue bateria completa.
 6a. Base f88d782. Teste Chromium completo passou nas cinco larguras e 143 fichas. Adicionados terminais, gastronomia, feira e 8º marcador. Confirmar tiles externos, revisão final e PR.
 6b. Base a8f977d. Corrigida hierarquia na agenda. axe sem violações nas nove telas amostradas. Lint, build, Playwright e mapa externo via proxy passaram. Próximo passo é documentar e verificar PR.
+6c. Código aprovado em 146c610. PR #1 aberto sem conflito na base ca00186. Manual, relatório, limitação de cobertura e evidências registrados. Conferir resultado do PR e deploy. Próxima rodada editorial em pesquisa/pendencias.md.
