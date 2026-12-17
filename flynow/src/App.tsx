@@ -18,12 +18,13 @@ import {
   CalendarDays,
   Map as MapIcon,
   Compass,
-  PenLine,
+  Send,
 } from "lucide-react";
 import "@fontsource-variable/plus-jakarta-sans";
 import { brand } from "./config/brand";
 import {
   listCities,
+  listPlaces,
   getCity,
   getPlace,
   searchPlaces,
@@ -49,14 +50,29 @@ const icons: Record<string, typeof Waves> = {
   s: Info,
 };
 const cities = listCities();
-const nav = [
-  ["/explorar", "Explorar", Compass],
-  ["/cidades", "Cidades", MapPin],
-  ["/mapa", "Mapa", MapIcon],
-  ["/favoritos", "Favoritos", Heart],
-  ["/roteiro", "Roteiro", CalendarDays],
-  ["/colaborar", "Colaborar", PenLine],
-] as const;
+const featured: Record<string, string> = {
+  saquarema: "Praia de Itaúna",
+  "arraial-do-cabo": "Prainha",
+  "armacao-dos-buzios": "Praia de Geribá",
+  "cabo-frio": "Praia do Forte",
+  araruama: "Praia de Iguabinha",
+  "sao-pedro-da-aldeia": "Praia do Sudoeste",
+  "iguaba-grande": "Praia do Centro",
+};
+function Links({ home = false }: { home?: boolean }) {
+  return (
+    <div className="tabs">
+      <a className={home ? "blue" : ""} href="/cidades">
+        {home ? "Região dos Lagos" : "Cidades"}
+      </a>
+      <a href="/mapa">Mapa</a>
+      <a href="/colaborar">
+        Colaborar <ArrowUpRight />
+      </a>
+      {!home && <a href="/agenda">Agenda</a>}
+    </div>
+  );
+}
 function Cover({ c, priority = false }: { c: City; priority?: boolean }) {
   const [bad, set] = useState(false);
   return c.cover && !bad ? (
@@ -78,12 +94,19 @@ function Cover({ c, priority = false }: { c: City; priority?: boolean }) {
 }
 function Cities({ s, subset = cities }: { s: Store; subset?: City[] }) {
   return (
-    <div className="cities">
+    <div className="cities grid">
       {subset.map((c) => (
         <article key={c.id}>
           <a href={"/cidades/" + c.id}>
             <Cover c={c} />
-            <strong>{c.name} ↗</strong>
+            <strong>
+              {c.legacy === "2" ? "Búzios" : c.name}
+              <ArrowUpRight />
+            </strong>
+            <small>
+              <MapPin />
+              {featured[c.id] ?? "Rio de Janeiro"}
+            </small>
           </a>
           <Like id={c.id} name={c.name} s={s} />
         </article>
@@ -95,13 +118,14 @@ function Home({ s }: { s: Store }) {
   return (
     <>
       <section className="hero">
-        <Cover c={cities[0]} priority />
-        <div>
-          <small>RIO DE JANEIRO · BRASIL</small>
-          <h1>Região dos Lagos</h1>
+        <div className="wrap">
+          <h1>
+            Explore a <br />
+            <em>Região dos Lagos.</em>
+          </h1>
           <p>
-            Da primeira praia ao último passeio, monte seu roteiro por sete
-            cidades.
+            Sete cidades, {listPlaces().length} paradas e um roteiro do seu
+            jeito.
           </p>
           <form
             className="search"
@@ -120,49 +144,55 @@ function Home({ s }: { s: Store }) {
               window.scrollTo(0, 0);
             }}
           >
-            <Search />
+            <MapPin />
             <input
+              type="search"
               name="q"
               aria-label="Buscar no guia"
-              placeholder="Praia, bairro ou cidade…"
+              placeholder="Busque cidade ou atração"
             />
-            <button>Buscar</button>
+            <button className="blue" aria-label="Buscar">
+              <Search />
+              <span>Buscar</span>
+            </button>
           </form>
-          <a href="/cidades/saquarema">
-            Conheça Saquarema <ArrowUpRight />
-          </a>
         </div>
       </section>
-      <h2>O que você quer fazer?</h2>
-      <div className="chips">
-        {Object.entries(categories).map(([id, name]) => {
-          const Icon = icons[id] || Info;
-          return (
-            <a key={id} href={"/explorar?categoria=" + id}>
-              <Icon />
-              {name}
-            </a>
-          );
-        })}
-        <a href="/agenda">
-          <CalendarDays />
-          Eventos
-        </a>
-      </div>
-      <h2>Escolha uma cidade</h2>
-      <Cities s={s} />
-      <section className="panel">
-        <h2>Vai passar o feriado?</h2>
-        <p>
-          Uma ideia para Saquarema é combinar a Praia da Vila com o passeio a pé
-          até a igreja. Se chover, confira a agenda do Teatro Mário Lago.
-        </p>
-        <div className="row">
-          <a href="/explorar?categoria=h">Onde dormir</a>
-          <a href="/explorar?categoria=g">Onde comer</a>
-          <a href="/explorar?q=teatro">Dias de chuva</a>
-          <a href="/explorar?q=agendamento">Com agendamento</a>
+      <section className="wrap catalog">
+        <h2>Escolha sua cidade</h2>
+        <Links home />
+        <Cities s={s} />
+        <h2>O que você quer fazer?</h2>
+        <div className="chips">
+          {Object.entries(categories).map(([id, name]) => {
+            const Icon = icons[id] || Info;
+            return (
+              <a key={id} href={"/explorar?categoria=" + id}>
+                <Icon />
+                {name}
+              </a>
+            );
+          })}
+          <a href="/agenda">
+            <CalendarDays />
+            Eventos
+          </a>
         </div>
+
+        <section className="panel">
+          <h2>Vai passar o feriado?</h2>
+          <p>
+            Uma ideia para Saquarema é combinar a Praia da Vila com o passeio a
+            pé até a igreja. Se chover, confira a agenda do Teatro Mário Lago.
+          </p>
+          <div className="row">
+            <a href="/cidades/saquarema">Conheça Saquarema</a>
+            <a href="/explorar?categoria=h">Onde dormir</a>
+            <a href="/explorar?categoria=g">Onde comer</a>
+            <a href="/explorar?q=teatro">Dias de chuva</a>
+            <a href="/explorar?q=agendamento">Com agendamento</a>
+          </div>
+        </section>
       </section>
     </>
   );
@@ -481,26 +511,33 @@ export default function App() {
   return (
     <>
       <header>
-        <div className="wrap">
+        <nav>
           <a className="logo" href="/">
-            <img width="36" height="36" src={brand.icon} alt="" />
-            {brand.name}
+            <Send fill="currentColor" />
+            {brand.wordmark}
           </a>
-          <nav>
-            {nav.map(([href, name, Icon]) => (
-              <a
-                href={href}
-                key={href}
-                aria-current={path === href ? "page" : undefined}
-              >
-                <Icon />
-                {name}
-              </a>
-            ))}
-          </nav>
-        </div>
+          <a
+            href="/explorar"
+            className={["/", "/explorar"].includes(path) ? "active" : ""}
+          >
+            <Compass />
+            Explorar
+          </a>
+          <a
+            href="/favoritos"
+            aria-current={path === "/favoritos" ? "page" : undefined}
+          >
+            <Heart />
+            Favoritos{s.favorites.length > 0 ? " · " + s.favorites.length : ""}
+          </a>
+          <a className="blue" href="/roteiro">
+            <CalendarDays />
+            Minhas viagens
+          </a>
+        </nav>
       </header>
-      <main className="wrap" tabIndex={-1}>
+      <main className={path === "/" ? "home" : "wrap inner"} tabIndex={-1}>
+        {path !== "/" && <Links />}
         {s.warning && (
           <p role="alert">
             Não foi possível ler ou salvar os dados locais. Exporte suas
@@ -539,8 +576,7 @@ export default function App() {
         </div>
       </main>
       <footer className="wrap">
-        Guia independente da Região dos Lagos · Beta{" "}
-        <a href="/cidades/saquarema">Crédito da capa</a>{" "}
+        Guia independente da Região dos Lagos · Beta
         <a href="/cidades">Cidades</a> <a href="/agenda">Agenda</a>
       </footer>
     </>

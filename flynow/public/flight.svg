@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 420">
+<defs>
+<linearGradient id="b" x2="1" y2=".4"><stop stop-color="#75baff"/><stop offset="1" stop-color="#2162ff"/></linearGradient>
+<linearGradient id="f" x2=".5" y2="1"><stop stop-color="#fbfdff"/><stop offset="1" stop-color="#c4dcff"/></linearGradient>
+<path id="cloud" fill="white" d="M0 30Q1 15 19 16C26 -8 55 -4 62 16Q80 12 84 30Z"/>
+</defs>
+<circle cx="592" cy="186" r="142" fill="#fff" opacity=".68"/>
+<use href="#cloud" x="260" y="78"/><use href="#cloud" x="701" y="135"/><use href="#cloud" x="451" y="235"/>
+<path fill="#c7e1ff" d="M95 420 359 284 407 293 532 223 607 232 850 77V420"/>
+<path fill="#94c5ff" d="M187 420 532 223 473 324 681 204 850 139V420"/>
+<path fill="#649fff" d="M300 420 522 304 580 302 730 177 850 136V420"/>
+<path fill="url(#b)" d="M397 420 730 177 654 283 850 189V420"/>
+<path fill="#245df9" d="M516 420 784 233 850 219V420"/>
+<path fill="#1745cf" d="M664 420 850 249V420"/>
+<path fill="none" stroke="#3474ff" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="7 9" d="M65 320C147 344 336 243 308 184S197 255 326 243Q395 234 475 152"/>
+<circle cx="65" cy="320" r="8" fill="#2764ff" stroke="white" stroke-width="4"/>
+<g transform="rotate(-9 530 132)">
+<path fill="#1244c9" d="M467 127 484 204 676 51Z"/>
+<path fill="#80b3ff" d="M484 204 510 143 676 51Z"/>
+<path fill="url(#f)" d="M382 88 676 51 467 127Z"/>
+<path fill="#3577ff" d="M510 143 676 51 569 219Z"/>
+<path fill="#2255ed" d="M510 143 676 51 532 172Z"/>
+</g></svg>

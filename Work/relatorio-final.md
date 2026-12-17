@@ -40,3 +40,6 @@ Sem bloqueadores funcionais identificados nos ensaios. Nove temas de acesso em S
 Para convidar amigos, confirme o endereço do deploy e teste o acesso direto à cidade em janela anônima. Compartilhe a URL da ficha e combine como receber o JSON de “Sugerir correção” ou “Colaborar”. Revise a fonte e transcreva somente dados públicos em src/data/places, rode os testes e publique por PR. Para integrar Django depois, implemente primeiro leituras equivalentes ao serviço local e mantenha a moderação separada.
 
 No PC, confira git status e git diff antes de atualizar. Preserve o trabalho em branch própria com um commit apenas dos arquivos desejados. Faça git fetch origin e compare essa branch com origin/main. Para trazer mudanças locais selecionadas, parta de uma nova branch da main atualizada e aplique apenas os commits relevantes, resolvendo diferenças e testando. Não use reset destrutivo.
+
+## Restauração visual
+A partir de 8f65e99, a interface retomou a abertura original com flight.svg, o cabeçalho, os cartões de cidades e o azul de ca00186. Os atalhos regionais levam às funcionalidades da beta. As páginas individuais preservam os links compartilháveis. A validação de regressão cobre a ilustração, a grade de sete municípios, o acesso a Minhas viagens e a falha da imagem do primeiro cartão.
